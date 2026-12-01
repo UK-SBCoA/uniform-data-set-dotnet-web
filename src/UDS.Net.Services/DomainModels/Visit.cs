@@ -133,7 +133,8 @@ namespace UDS.Net.Services.DomainModels
                             new FormContract("B9", true),
                             new FormContract("C2", true), // C2C2T
                             new FormContract("D1a", true),
-                            new FormContract("D1b", true)
+                            new FormContract("D1b", true),
+                            new FormContract("D1c", true)
 
                         }
                     },
@@ -158,7 +159,8 @@ namespace UDS.Net.Services.DomainModels
                             new FormContract("B9", true),
                             new FormContract("C2", true), // C2C2T
                             new FormContract("D1a", true),
-                            new FormContract("D1b", true)
+                            new FormContract("D1b", true),
+                            new FormContract("D1c", true)
 
                         }
                     },
@@ -183,7 +185,8 @@ namespace UDS.Net.Services.DomainModels
                             new FormContract("B9", true),
                             new FormContract("C2", true), // C2C2T
                             new FormContract("D1a", true),
-                            new FormContract("D1b", true)
+                            new FormContract("D1b", true),
+                            new FormContract("D1c", true)
                         }
                     }
                 };
