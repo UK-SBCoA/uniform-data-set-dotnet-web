@@ -2,27 +2,31 @@
 using CsvHelper.Configuration.Attributes;
 using UDS.Net.Services.DomainModels;
 
-namespace UDS.Net.Forms.Records
+namespace UDS.Net.Services.Records
 {
-    public record A4Record(Form form) : FormRecord(form)
+    public record A2Record(Form form) : FormRecord(form)
     {
-        [Name("frmdatea4")]
+        [Name("frmdatea2")]
         public string? FrmDate => base.FrmDateExport;
 
-        [Name("initialsa4")]
+        [Name("initialsa2")]
         public string? Initials => base.InitialsExport;
 
-        [Name("langa4")]
+        [Name("langa2")]
         public int? Lang => base.LangExport;
 
-        [Name("modea4")]
+        [Name("modea2")]
         public int Mode => base.ModeExport;
 
-        [Name("rmreasa4")]
+        [Name("rmreasa2")]
         public int? RmReas => base.RmReasExport;
 
-        [Name("rmmodea4")]
+        [Name("rmmodea2")]
         public int? RmMode => base.RmModeExport;
+
+        [Name("a2not")]
+        public int? Not => base.NotExport;
     }
 }
+
 
