@@ -347,7 +347,7 @@ namespace UDS.Net.Web.MVC.Services
 
                 if (a1a.MODE == Net.Services.Enums.FormMode.NotCompleted)
                 {
-                    csv.WriteRecord(new A1aFormFields());
+                    csv.WriteRecord(new A1aFormFields(packetExportItem.Packet.PACKET));
 
                 }
                 else
