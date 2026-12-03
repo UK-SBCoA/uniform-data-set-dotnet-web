@@ -5,6 +5,9 @@ using UDS.Net.Forms.Models;
 using UDS.Net.Forms.Pages.PacketSubmissionErrors;
 using UDS.Net.Services;
 using UDS.Net.Services.DomainModels;
+using UDS.Net.Services.DomainModels.Forms;
+using UDS.Net.Services.DomainModels.Submission;
+using UDS.Net.Services.Enums;
 
 namespace UDS.Net.Forms.Pages.PacketSubmissions
 {
@@ -99,7 +102,7 @@ namespace UDS.Net.Forms.Pages.PacketSubmissions
 
                 packetExportItemModelList.Add(newPacketExportItem);
             }
-            
+
             var csv = await _exportService.BulkConvertPacketsToCSV(packetExportItemModelList, User.Identity.Name);
 
             //DEVNOTE: temporary file name

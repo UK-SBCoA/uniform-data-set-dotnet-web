@@ -21,6 +21,32 @@ function setAffect(target, attribute, value) {
         if (attribute === "disabled") {
             if (value === "true" || value === true) {
                 element.attr("disabled", "disabled");
+
+                element.removeClass("input-validation-error");
+
+                $(`[data-valmsg-for="${target}"]`)
+                    .empty()
+                    .removeClass("field-validation-error")
+                    .addClass("field-validation-valid");
+
+                if (element.is(":radio") || element.is(":checkbox")) {
+                    element.addClass(
+                        "disabled:bg-slate-50 " +
+                        "disabled:text-slate-500 " +
+                        "disabled:border-slate-200 " +
+                        "disabled:shadow-none"
+                    );
+                }
+                else {
+                    element.addClass(
+                        "block w-full max-w-lg rounded-md border-gray-400 shadow-sm " +
+                        "focus:border-indigo-500 focus:ring-indigo-500 " +
+                        "sm:max-w-xs sm:text-sm placeholder:text-gray-400 " +
+                        "disabled:bg-slate-50 disabled:text-slate-500 " +
+                        "disabled:border-slate-200 disabled:shadow-none"
+                    );
+                }
+
                 // Clear values
                 if (element.is(":radio") || element.is(":checkbox")) {
                     element.prop("checked", false);
@@ -71,30 +97,50 @@ function toggleAffects(targets, isSelected, depth = 0) {
     });
 }
 
-function compareRange(low, high, targets, value) {
-    if (value === "") {
-        $.each(targets, function (index, behavior) {
-            $.each(behavior, function (target, affects) {
-                setAffect(target, "disabled", true);
+function compareRangeBehaviors(behaviors, value) {
+
+    value = parseInt(value);
+    let matched = false;
+
+    $.each(behaviors, function (_, behavior) {
+
+        const inRange = !isNaN(value) && value >= behavior.low && value <= behavior.high;
+
+        if (!inRange) {
+            return;
+        }
+
+        matched = true;
+
+        $.each(behavior.targets, function (_, target) {
+
+            $.each(target, function (field, attributes) {
+
+                $.each(attributes, function (attribute, value) {
+
+                    setAffect(
+                        field,
+                        attribute,
+                        value === "true"
+                    );
+                });
+            });
+        });
+    });
+
+    if (!matched) {
+        $.each(behaviors, function (_, behavior) {
+
+            $.each(behavior.targets, function (_, target) {
+
+                $.each(target, function (field, attributes) {
+
+                    setAffect(field, "disabled", true
+                    );
+                });
             });
         });
     }
-    else {
-        if (value >= low && value <= high) {
-            $.each(targets, function (index, behavior) {
-                $.each(behavior, function (target, affects) {
-                    setAffect(target, "disabled", false);
-                });
-            });
-        }
-        else {
-            $.each(targets, function (index, behavior) {
-                $.each(behavior, function (target, affects) {
-                    setAffect(target, "disabled", true);
-                });
-            });
-        }
-    };
 }
 
 function debounce(func, wait) {
@@ -165,13 +211,10 @@ function setInputStates() {
                 let toggleTargets = $(this).data("affects-toggle-targets");
                 toggleAffects(toggleTargets, isSelected);
             }
-            else if ($(this).data("affects-range-targets")) {
-                // text or number inputs
-                let low = $(this).data("affects-range-low");
-                let high = $(this).data("affects-range-high");
-                let targets = $(this).data("affects-range-targets");
+            else if ($(this).data("affects-range-behaviors")) {
+                let behaviors = $(this).data("affects-range-behaviors");
 
-                compareRange(low, high, targets, $(this).val());
+                compareRangeBehaviors(behaviors, $(this).val());
             }
 
             // watch for changes
@@ -188,13 +231,12 @@ function setInputStates() {
             });
 
             // if it's a range input, add a debounced input handler
-            if ($(this).data("affects-range-targets")) {
-                let low = $(this).data("affects-range-low");
-                let high = $(this).data("affects-range-high");
-                let targets = $(this).data("affects-range-targets");
+            if ($(this).data("affects-range-behaviors")) {
+
+                let behaviors = $(this).data("affects-range-behaviors");
 
                 $(this).on("input", debounce(function () {
-                    compareRange(low, high, targets, $(this).val());
+                    compareRangeBehaviors(behaviors, $(this).val());
                 }, 300));
             }
         });
@@ -633,22 +675,22 @@ $.validator.unobtrusive.adapters.add(
 
 $.validator.addMethod("allowcode777", function (value, element, params) {
 
-  let packetKind = $("[name='" + params.packetkind + "']").val();
+    let packetKind = $("[name='" + params.packetkind + "']").val();
 
-  if (value === "777" && packetKind !== "F") {
-    return false;
-  }
+    if (value === "777" && packetKind !== "F") {
+        return false;
+    }
 
-  return true;
+    return true;
 });
 
 $.validator.unobtrusive.adapters.add("allowcode777", ["packetkind"],
-  function (options) {
-    options.rules.allowcode777 = {
-      packetkind: options.params.packetkind
-    };
-    options.messages.allowcode777 = options.message;
-  }
+    function (options) {
+        options.rules.allowcode777 = {
+            packetkind: options.params.packetkind
+        };
+        options.messages.allowcode777 = options.message;
+    }
 );
 function RemoveValidationMessages(elementName, validationMessage) {
     $(`input[name='${elementName}']`).removeClass("input-validation-error");
