@@ -63,7 +63,7 @@ namespace UDS.Net.Web.MVC.Services
             if (packetExportItem.Packet.Participation == null)
                 throw new NullReferenceException(nameof(packetExportItem.Packet.Participation));
 
-            var packetSubmission = packetExportItem.Packet.Submissions.FirstOrDefault();
+            var packetSubmission = packetExportItem.Packet.Submissions.LastOrDefault();
 
             if (packetSubmission == null)
                 throw new NullReferenceException(nameof(packetSubmission));
@@ -103,7 +103,7 @@ namespace UDS.Net.Web.MVC.Services
             {
                 //DEVNOTE: You have to create the submission for bulk due to them reaching submitted status through this process 
                 //This also means that 
-                WriteHeader(csv, exportItems.OrderByDescending(e => e.Packet.CreatedAt).FirstOrDefault().Packet.Submissions.FirstOrDefault(), exportItems.OrderByDescending(e => e.Packet.CreatedAt).FirstOrDefault().IncludeD1cColumns);
+                WriteHeader(csv, exportItems.OrderByDescending(e => e.Packet.CreatedAt).FirstOrDefault().Packet.Submissions.LastOrDefault(), exportItems.OrderByDescending(e => e.Packet.CreatedAt).FirstOrDefault().IncludeD1cColumns);
 
                 foreach (var exportItem in exportItems)
                 {

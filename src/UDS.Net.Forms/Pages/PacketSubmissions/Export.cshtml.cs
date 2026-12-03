@@ -79,9 +79,8 @@ namespace UDS.Net.Forms.Pages.PacketSubmissions
                     CreatedBy = username
                 };
 
-                //DEVNOTE: comment out for testing
-                //newPacketExportItem.Packet.AddSubmission(newPacketSubmission.ToEntity());
-                //await _packetService.Update(User.Identity!.Name!, newPacketExportItem.Packet);
+                newPacketExportItem.Packet.AddSubmission(newPacketSubmission.ToEntity());
+                await _packetService.Update(User.Identity!.Name!, newPacketExportItem.Packet);
 
                 //DEVNOTE: This method says to entity but returns a domain object
                 newPacketExportItem.Packet.Submissions.Add(newPacketSubmission.ToEntity());
