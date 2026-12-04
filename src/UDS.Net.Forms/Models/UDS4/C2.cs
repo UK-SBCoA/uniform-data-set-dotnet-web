@@ -579,7 +579,7 @@ namespace UDS.Net.Forms.Models.UDS4
 
         [Display(Name = "Total recall", Description = "(0-15, 95-98)")]
         [RegularExpression("^(\\d|1[0-5]|9[5-8])$", ErrorMessage = "Allowed values are 0-15 or 95-98.")]
-        [RequiredIfRange(nameof(REY1REC), 0, 15, ErrorMessage = "Provide trial 3 total recall.")]
+        [RequiredIfRange(nameof(REY2REC), 0, 15, ErrorMessage = "Provide trial 3 total recall.")]
         public int? REY3REC { get; set; }
 
         [Display(Name = "Intrusions", Description = "(No limit)")]
@@ -589,7 +589,7 @@ namespace UDS.Net.Forms.Models.UDS4
 
         [Display(Name = "Total recall", Description = "(0-15, 95-98)")]
         [RegularExpression("^(\\d|1[0-5]|9[5-8])$", ErrorMessage = "Allowed values are 0-15 or 95-98.")]
-        [RequiredIfRange(nameof(REY1REC), 0, 15, ErrorMessage = "Provide trial 4 total recall.")]
+        [RequiredIfRange(nameof(REY3REC), 0, 15, ErrorMessage = "Provide trial 4 total recall.")]
         public int? REY4REC { get; set; }
 
         [Display(Name = "Intrusions", Description = "(No limit)")]
@@ -599,7 +599,7 @@ namespace UDS.Net.Forms.Models.UDS4
 
         [Display(Name = "Total recall", Description = "(0-15, 95-98)")]
         [RegularExpression("^(\\d|1[0-5]|9[5-8])$", ErrorMessage = "Allowed values are 0-15 or 95-98.")]
-        [RequiredIfRange(nameof(REY1REC), 0, 15, ErrorMessage = "Provide trial 5 total recall.")]
+        [RequiredIfRange(nameof(REY4REC), 0, 15, ErrorMessage = "Provide trial 5 total recall.")]
         public int? REY5REC { get; set; }
 
         [Display(Name = "Intrusions", Description = "(No limit)")]
@@ -609,7 +609,7 @@ namespace UDS.Net.Forms.Models.UDS4
 
         [Display(Name = "Total recall", Description = "(0-15, 95-98)")]
         [RegularExpression("^(\\d|1[0-5]|9[5-8])$", ErrorMessage = "Allowed values are 0-15 or 95-98.")]
-        [RequiredIfRange(nameof(REY1REC), 0, 15, ErrorMessage = "Provide list B recall.")]
+        [RequiredIfRange(nameof(REY5REC), 0, 15, ErrorMessage = "Provide list B recall.")]
         public int? REYBREC { get; set; }
 
         [Display(Name = "Intrusions", Description = "(No limit)")]
@@ -619,7 +619,7 @@ namespace UDS.Net.Forms.Models.UDS4
 
         [Display(Name = "Total recall", Description = "(0-15, 95-98)")]
         [RegularExpression("^(\\d|1[0-5]|9[5-8])$", ErrorMessage = "Allowed values are 0-15 or 95-98.")]
-        [RequiredIfRange(nameof(REY1REC), 0, 15, ErrorMessage = "Provide trial 6 total recall.")]
+        [RequiredIfRange(nameof(REYBREC), 0, 15, ErrorMessage = "Provide trial 6 total recall.")]
         public int? REY6REC { get; set; }
 
         [Display(Name = "Intrusions", Description = "(No limit)")]
