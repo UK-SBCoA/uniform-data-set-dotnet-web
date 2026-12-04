@@ -49,69 +49,62 @@ export default class extends Controller {
 
   initializeRecallStates() {
       for (const recall of this.recallTargets) {
-          const value = Number(recall.value);
+          const value = recall.value.trim();
 
-          if (value >= 95 && value <= 98) {
-              this.handleRecallInputs({ target: recall });
+          if (value !== "" && Number(value) >= 95 && Number(value) <= 98) {
+              this.handleRecallInputs({ target: recall }, false);
               break;
           }
       }
   }
 
-  //#region Rey Auditory Verbal Learning Section
 
-  handleRecallInputs(event) {
-    const currentRecall = event.target;
-    const value = Number(currentRecall.value);
 
-    const currentIndex = this.recallTargets.indexOf(currentRecall);
+    //#region Rey Auditory Verbal Learning Section
+    handleRecallInputs(event, clearValues = true) {
+        const currentRecall = event.target;
+        const currentIndex = this.recallTargets.indexOf(currentRecall);
 
-    const currentIntrusion = this.intrusionTargets[currentIndex];
-    const nextRecall = this.recallTargets[currentIndex + 1];
+        if (currentIndex === -1) return;
 
-    // 95-98 disables all remaining rows
-    if (value >= 95 && value <= 98) {
+        const value = currentRecall.value.trim();
+        const numericValue = value === "" ? null : Number(value);
 
-      if (currentIntrusion) {
-        currentIntrusion.disabled = true;
-        currentIntrusion.value = "";
-      }
+        const currentIntrusion = this.intrusionTargets[currentIndex];
+        const nextRecall = this.recallTargets[currentIndex + 1];
 
-      for (let i = currentIndex + 1; i < this.recallTargets.length; i++) {
+        const isValidRecall =
+            numericValue !== null &&
+            Number.isInteger(numericValue) &&
+            numericValue >= 0 &&
+            numericValue <= 15;
 
-        this.recallTargets[i].disabled = true;
-        this.recallTargets[i].value = "";
-
-        this.intrusionTargets[i].disabled = true;
-        this.intrusionTargets[i].value = "";
-      }
-
-      return;
-    }
-
-    // 0-15 enables INT in current row and REC in next row
-    if (value >= 0 && value <= 15) {
-
-      if (currentIntrusion) {
-        currentIntrusion.disabled = false;
-      }
-
-        if (nextRecall) {
-            nextRecall.disabled = false;
+        if (isValidRecall) {
+            if (currentIntrusion) currentIntrusion.disabled = false;
+            if (nextRecall) nextRecall.disabled = false;
+            return;
         }
 
-        return;
+        this.disableFrom(currentIndex, clearValues);
     }
 
-    if (currentIntrusion) {
-        currentIntrusion.disabled = true;
-        currentIntrusion.value = "";
-    }
+    disableFrom(index, clearValues = true) {
+        const intrusion = this.intrusionTargets[index];
+        if (intrusion) {
+            intrusion.disabled = true;
+            if (clearValues) intrusion.value = "";
+        }
 
-    if (nextRecall) {
-        nextRecall.disabled = true;
-        nextRecall.value = "";
+        for (let i = index + 1; i < this.recallTargets.length; i++) {
+            this.recallTargets[i].disabled = true;
+            if (clearValues) this.recallTargets[i].value = "";
+
+            const nextIntrusion = this.intrusionTargets[i];
+            if (nextIntrusion) {
+                nextIntrusion.disabled = true;
+                if (clearValues) nextIntrusion.value = "";
+            }
+        }
     }
-  }
-  // #endregion
+    //#endregion
 }
