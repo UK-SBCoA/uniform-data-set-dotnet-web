@@ -38,6 +38,7 @@ namespace UDS.Net.Services
         Task<Visit> PatchStatus(string username, Visit entity);
 
         Task<Visit> GetWithFormByParticipantAndVisitNumber(string username, int participationId, int visitNumber, string formKind);
+        Task<Visit> GetWithFormsByParticipantAndVisitNumber(string username, int participationId, int visitNumber, string[] formKinds);
     }
 }
 

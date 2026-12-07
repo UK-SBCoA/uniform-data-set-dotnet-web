@@ -1,7 +1,7 @@
 ﻿using CsvHelper.Configuration.Attributes;
 using UDS.Net.Services.DomainModels;
 
-namespace UDS.Net.Forms.Records
+namespace UDS.Net.Services.Records
 {
     public record A1aRecord(Form form) : FormRecord(form)
     {
