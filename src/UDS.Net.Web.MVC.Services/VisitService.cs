@@ -122,6 +122,11 @@ namespace UDS.Net.Web.MVC.Services
             return null;
         }
 
+        public async Task<Visit> GetWithFormsByParticipantAndVisitNumber(string username, int participationId, int visitNumber, string[] formKinds)
+        {
+            return null;
+        }
+
         public async Task<IEnumerable<Visit>> List(string username, int pageSize = 10, int pageIndex = 1)
         {
             var visitDtos = await _apiClient.VisitClient.Get(pageSize, pageIndex);
