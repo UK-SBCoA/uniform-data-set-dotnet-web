@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using UDS.Net.Forms.DataAnnotations;
@@ -67,30 +66,30 @@ namespace UDS.Net.Forms.Models.UDS4
         [Display(Name = "Were CSF biomarkers used in the etiologic diagnosis?")]
         public int? DXCSFBIO { get; set; }
 
-        [Display(Name = "p-tau 181/ Aβ42 used in diagnosis")]
+        [Display(Name = "p-tau 181/Aβ42 used in diagnosis")]
         public int? DXPT181AB { get; set; }
 
         [RequiredIf(nameof(DXPT181AB), "1", ErrorMessage = "Please specify.")]
-        [Display(Name = "p-tau 181/ Aβ42 result")]
+        [Display(Name = "p-tau 181/Aβ42 result")]
         public int? PT181ABRS { get; set; }
 
         [RequiredIf(nameof(DXPT181AB), "1", ErrorMessage = "Please specify.")]
-        [Display(Name = "Where were the p-tau 181/ Aβ42 values used in the diagnosis analyzed?")]
+        [Display(Name = "Where were the p-tau 181/Aβ42 values used in the diagnosis analyzed?")]
         public int? PT181ABAYS { get; set; }
 
         [RequiredIf(nameof(DXPT181AB), "1", ErrorMessage = "Please specify.")]
-        [Display(Name = "Was the CSF p-tau 181/ Aβ42 sample used in the diagnosis from a date within +/- 12 months of the current UDS visit?")]
+        [Display(Name = "Was the CSF p-tau 181/Aβ42 sample used in the diagnosis from a date within +/- 12 months of the current UDS visit?")]
         public int? PT181ABINT { get; set; }
 
-        [Display(Name = "t-tau / Aβ42 used in the diagnosis")]
+        [Display(Name = "t-tau/Aβ42 used in the diagnosis")]
         public int? DXTTABETA { get; set; }
 
         [RequiredIf(nameof(DXTTABETA), "1", ErrorMessage = "Please specify.")]
-        [Display(Name = "t-tau / Aβ42 result")]
+        [Display(Name = "t-tau/Aβ42 result")]
         public int? TTABETARS { get; set; }
 
         [RequiredIf(nameof(DXTTABETA), "1", ErrorMessage = "Please specify.")]
-        [Display(Name = "Was the CSF t-tau / Aβ42 sample used in the diagnosis from a date within +/- 12 months of the current UDS visit?")]
+        [Display(Name = "Was the CSF t-tau/Aβ42 sample used in the diagnosis from a date within +/- 12 months of the current UDS visit?")]
         public int? TTABETAINT { get; set; }
 
         [Display(Name = "Aβ42/40 used in diagnosis")]
@@ -105,7 +104,7 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? AB42AB40AY { get; set; }
 
         [RequiredIf(nameof(DXAB42AB40), "1", ErrorMessage = "Please specify.")]
-        [Display(Name = "Was the Aβ42 / 40 sample used in the diagnosis from a date within +/- 12 months of the current UDS visit?")]
+        [Display(Name = "Was the Aβ42/40 sample used in the diagnosis from a date within +/- 12 months of the current UDS visit?")]
         public int? AB42AB40IT { get; set; }
 
         [Display(Name = "Other CSF biomarker used in diagnosis")]
@@ -202,9 +201,6 @@ namespace UDS.Net.Forms.Models.UDS4
         [Display(Name = "Imaging result - Infarction on MRI")]
         public int? IMGRSINF { get; set; }
 
-        // These are checkbox-style fields. Their visibility depends on IMGRSINF = 1.
-        // They are not independently required by the original specification.
-
         [Display(Name = "Imaging result - Infarction on MRI - Lacunar")]
         public int? IMGRSINFLC { get; set; }
 
@@ -220,7 +216,7 @@ namespace UDS.Net.Forms.Models.UDS4
         [Display(Name = "Imaging result - Superficial siderosis")]
         public int? IMGRSSPSID { get; set; }
 
-        [Display(Name = "Imaging result - Other (specify)")]
+        [Display(Name = "Imaging result - Other")]
         public int? IMGRSOTH { get; set; }
 
         [RequiredIf(nameof(IMGRSOTH), "1", ErrorMessage = "Please specify.")]
