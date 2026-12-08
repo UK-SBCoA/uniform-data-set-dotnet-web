@@ -34,6 +34,10 @@
             <p class="text-sm text-gray-500" asp-description-for="@Model.D1c.DXPTAU217"></p>
             <div class="space-y-4">
                 <div>
+                    <input type="checkbox" id="@Html.IdFor(m => m.D1c.DXPTAU217)" name="@Html.NameFor(m => m.D1c.DXPTAU217)" value="1" @(Model.D1c.DXPTAU217 == 1 ? "checked" : "") class="h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" />
+                    <label for="@Html.IdFor(m => m.D1c.DXPTAU217)" class="ml-2 text-sm font-medium text-gray-900">p-tau 217 Used</label>
+                </div>
+                <div>
                     <label class="text-sm font-medium text-gray-900">p-tau 217 Result</label>
                     <radio-button-group id="@Html.IdFor(m => m.D1c.PTAU217RS)" for="@Model.D1c.PTAU217RS" items="Model.FindingsListItems" ui-behaviors="Model.DXPTau217UIBehavior"></radio-button-group>
                     <span class="mt-2 text-sm text-red-600" asp-validation-for="D1c.PTAU217RS"></span>
@@ -61,6 +65,10 @@
             <p class="text-sm text-gray-500" asp-description-for="@Model.D1c.DXPCPT217"></p>
             <div class="space-y-4">
                 <div>
+                    <input type="checkbox" id="@Html.IdFor(m => m.D1c.DXPCPT217)" name="@Html.NameFor(m => m.D1c.DXPCPT217)" value="1" @(Model.D1c.DXPCPT217 == 1 ? "checked" : "") class="h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" />
+                    <label for="@Html.IdFor(m => m.D1c.DXPCPT217)" class="ml-2 text-sm font-medium text-gray-900">%p-tau 217 Used</label>
+                </div>
+                <div>
                     <label class="text-sm font-medium text-gray-900">%p-tau 217 Result</label>
                     <radio-button-group id="@Html.IdFor(m => m.D1c.PCPT217RS)" for="@Model.D1c.PCPT217RS" items="Model.FindingsListItems" ui-behaviors="Model.DXPCpt217UIBehavior"></radio-button-group>
                     <span class="mt-2 text-sm text-red-600" asp-validation-for="D1c.PCPT217RS"></span>
@@ -81,6 +89,10 @@
         <div class="mt-4 sm:col-span-2 sm:mt-0">
             <p class="text-sm text-gray-500" asp-description-for="@Model.D1c.DXOTHPLSMA"></p>
             <div class="space-y-4">
+                <div>
+                    <input type="checkbox" id="@Html.IdFor(m => m.D1c.DXOTHPLSMA)" name="@Html.NameFor(m => m.D1c.DXOTHPLSMA)" value="1" @(Model.D1c.DXOTHPLSMA == 1 ? "checked" : "") class="h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" />
+                    <label for="@Html.IdFor(m => m.D1c.DXOTHPLSMA)" class="ml-2 text-sm font-medium text-gray-900">Other Plasma Biomarker Used</label>
+                </div>
                 <div>
                     <label asp-for="D1c.DXOTHPLSMX" class="text-sm font-medium text-gray-900">@Html.DisplayNameFor(m => m.D1c.DXOTHPLSMX)</label>
                     <input asp-for="D1c.DXOTHPLSMX" class="mt-2" />
@@ -133,6 +145,10 @@
             <p class="text-sm text-gray-500" asp-description-for="@Model.D1c.DXPT181AB"></p>
             <div class="space-y-4">
                 <div>
+                    <input type="checkbox" id="@Html.IdFor(m => m.D1c.DXPT181AB)" name="@Html.NameFor(m => m.D1c.DXPT181AB)" value="1" @(Model.D1c.DXPT181AB == 1 ? "checked" : "") class="h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" />
+                    <label for="@Html.IdFor(m => m.D1c.DXPT181AB)" class="ml-2 text-sm font-medium text-gray-900">p-tau 181/ A?42 Used</label>
+                </div>
+                <div>
                     <label class="text-sm font-medium text-gray-900">p-tau 181/ A?42 Result</label>
                     <radio-button-group id="@Html.IdFor(m => m.D1c.PT181ABRS)" for="@Model.D1c.PT181ABRS" items="Model.FindingsListItems" ui-behaviors="Model.DXPt181ABUIBehavior"></radio-button-group>
                     <span class="mt-2 text-sm text-red-600" asp-validation-for="D1c.PT181ABRS"></span>
@@ -160,6 +176,10 @@
             <p class="text-sm text-gray-500" asp-description-for="@Model.D1c.DXTTABETA"></p>
             <div class="space-y-4">
                 <div>
+                    <input type="checkbox" id="@Html.IdFor(m => m.D1c.DXTTABETA)" name="@Html.NameFor(m => m.D1c.DXTTABETA)" value="1" @(Model.D1c.DXTTABETA == 1 ? "checked" : "") class="h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" />
+                    <label for="@Html.IdFor(m => m.D1c.DXTTABETA)" class="ml-2 text-sm font-medium text-gray-900">t-tau / A?42 Used</label>
+                </div>
+                <div>
                     <label class="text-sm font-medium text-gray-900">t-tau / A?42 Result</label>
                     <radio-button-group id="@Html.IdFor(m => m.D1c.TTABETARS)" for="@Model.D1c.TTABETARS" items="Model.FindingsListItems" ui-behaviors="Model.DXTtabetaUIBehavior"></radio-button-group>
                     <span class="mt-2 text-sm text-red-600" asp-validation-for="D1c.TTABETARS"></span>
@@ -180,6 +200,10 @@
         <div class="mt-4 sm:col-span-2 sm:mt-0">
             <p class="text-sm text-gray-500" asp-description-for="@Model.D1c.DXAB42AB40"></p>
             <div class="space-y-4">
+                <div>
+                    <input type="checkbox" id="@Html.IdFor(m => m.D1c.DXAB42AB40)" name="@Html.NameFor(m => m.D1c.DXAB42AB40)" value="1" @(Model.D1c.DXAB42AB40 == 1 ? "checked" : "") class="h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" />
+                    <label for="@Html.IdFor(m => m.D1c.DXAB42AB40)" class="ml-2 text-sm font-medium text-gray-900">A?42/40 Used</label>
+                </div>
                 <div>
                     <label class="text-sm font-medium text-gray-900">A?42/40 Result</label>
                     <radio-button-group id="@Html.IdFor(m => m.D1c.AB42AB40RS)" for="@Model.D1c.AB42AB40RS" items="Model.FindingsListItems" ui-behaviors="Model.DXAb42Ab40UIBehavior"></radio-button-group>
@@ -207,6 +231,10 @@
         <div class="mt-4 sm:col-span-2 sm:mt-0">
             <p class="text-sm text-gray-500" asp-description-for="@Model.D1c.DXOTHCSF"></p>
             <div class="space-y-4">
+                <div>
+                    <input type="checkbox" id="@Html.IdFor(m => m.D1c.DXOTHCSF)" name="@Html.NameFor(m => m.D1c.DXOTHCSF)" value="1" @(Model.D1c.DXOTHCSF == 1 ? "checked" : "") class="h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" />
+                    <label for="@Html.IdFor(m => m.D1c.DXOTHCSF)" class="ml-2 text-sm font-medium text-gray-900">Other CSF Biomarker Used</label>
+                </div>
                 <div>
                     <label asp-for="D1c.DXOTHCSFX" class="text-sm font-medium text-gray-900">@Html.DisplayNameFor(m => m.D1c.DXOTHCSFX)</label>
                     <input asp-for="D1c.DXOTHCSFX" class="mt-2" />
@@ -428,7 +456,7 @@
             <label class="text-sm font-medium text-gray-900">Infarction on MRI</label>
             <div class="mt-2 sm:col-span-2 space-y-2">
                 <div class="flex items-center">
-                    <input type="checkbox" id="@Html.IdFor(m => m.D1c.IMGRSINF)" name="@Html.NameFor(m => m.D1c.IMGRSINF)" value="1" @(Model.D1c.IMGRSINF == 1 ? "checked" : "") class="h-4 w-4 rounded border-gray-400" />
+                    <input type="checkbox" id="@Html.IdFor(m => m.D1c.IMGRSINF)" name="@Html.NameFor(m => m.D1c.IMGRSINF)" value="1" @(Model.D1c.IMGRSINF == 1 ? "checked" : "") class="h-4 w-4 rounded border-gray-400" data-affects="true" data-affects-toggle-targets="[ &quot;D1c.IMGRSINFLC&quot;, &quot;D1c.IMGRSINFCT&quot; ]" />
                     <label for="@Html.IdFor(m => m.D1c.IMGRSINF)" class="ml-2 text-sm text-gray-900">Yes - Infarction present</label>
                 </div>
                 <div class="ml-6 space-y-2">
@@ -489,7 +517,7 @@
         <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4">
             <label class="text-sm font-medium text-gray-900">Imaging within +/- 12 months?</label>
             <div class="mt-2 sm:col-span-2">
-                <radio-button-group id="@Html.IdFor(m => m.D1c.IMGRSINT)" for="@Model.D1c.IMGRSINT" items="Model.DateWithinListItems" ui-behaviors="Model.InforischUIBehavior"></radio-button-group>
+                <radio-button-group id="@Html.IdFor(m => m.D1c.IMGRSINT)" for="@Model.D1c.IMGRSINT" items="Model.DateWithinListItems"></radio-button-group>
                 <span class="mt-2 text-sm text-red-600" asp-validation-for="D1c.IMGRSINT"></span>
             </div>
         </div>
@@ -619,4 +647,38 @@
         </div>
 
         <div class="flex items-center">
-            <input type="checkbox" id="@Html.IdFor(m => m.D1c.CR1OTH)"
+            <input type="checkbox" id="@Html.IdFor(m => m.D1c.CR1OTH)" name="@Html.NameFor(m => m.D1c.CR1OTH)" value="1" @(Model.D1c.CR1OTH == 1 ? "checked" : "") class="h-4 w-4 rounded border-gray-400" data-affects="true" data-affects-toggle-targets="[ &quot;D1c.CR1OTHX&quot; ]" />
+            <label for="@Html.IdFor(m => m.D1c.CR1OTH)" class="ml-2 text-sm text-gray-900">Other Core 1 Biomarker</label>
+        </div>
+
+        <div class="ml-6">
+            <label asp-for="D1c.CR1OTHX" class="text-sm font-medium text-gray-900">@Html.DisplayNameFor(m => m.D1c.CR1OTHX)</label>
+            <input asp-for="D1c.CR1OTHX" placeholder="Specify other Core 1 biomarker" class="mt-2" />
+            <span class="mt-2 text-sm text-red-600" asp-validation-for="D1c.CR1OTHX"></span>
+        </div>
+    </div>
+    <submission-error location="CR1OTH" errors="Model.BaseForm.UnresolvedErrors" />
+    <submission-error location="CR1OTHX" errors="Model.BaseForm.UnresolvedErrors" />
+</div>
+
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
+    <label asp-for="D1c.BIOSTAGE"><span class="counter"></span> @Html.DisplayNameFor(m => m.D1c.BIOSTAGE)</label>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500" asp-description-for="@Model.D1c.BIOSTAGE"></p>
+        <radio-button-group id="@Html.IdFor(m => m.D1c.BIOSTAGE)" for="@Model.D1c.BIOSTAGE" items="Model.BioStageListItems"></radio-button-group>
+        <span class="mt-2 text-sm text-red-600" asp-validation-for="D1c.BIOSTAGE"></span>
+        <submission-error location="BIOSTAGE" errors="Model.BaseForm.UnresolvedErrors" />
+    </div>
+</div>
+
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
+    <label asp-for="D1c.CLINSTAGE"><span class="counter"></span> @Html.DisplayNameFor(m => m.D1c.CLINSTAGE)</label>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500" asp-description-for="@Model.D1c.CLINSTAGE"></p>
+        <radio-button-group id="@Html.IdFor(m => m.D1c.CLINSTAGE)" for="@Model.D1c.CLINSTAGE" items="Model.ClinicalStageListItems"></radio-button-group>
+        <span class="mt-2 text-sm text-red-600" asp-validation-for="D1c.CLINSTAGE"></span>
+        <submission-error location="CLINSTAGE" errors="Model.BaseForm.UnresolvedErrors" />
+    </div>
+</div>
+
+<partial name="_FormFooter" for="@Model.D1c" />

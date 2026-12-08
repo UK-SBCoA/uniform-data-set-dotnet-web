@@ -1,13 +1,15 @@
-﻿using System;
+﻿
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Text;
 using UDS.Net.Forms.DataAnnotations;
 
 namespace UDS.Net.Forms.Models.UDS4
 {
     public class D1c : FormModel
     {
+        // 1. Plasma Biomarkers
+
         [RequiredOnFinalized]
         [Display(Name = "Were plasma biomarkers used in the etiologic diagnosis?")]
         public int? DXPLSMABIO { get; set; }
@@ -58,12 +60,12 @@ namespace UDS.Net.Forms.Models.UDS4
         [Display(Name = "Was the plasma sample used in the diagnosis from a date within +/- 12 months of the current UDS visit?")]
         public int? OPLSMAINT { get; set; }
 
+
+        // 2. CSF Biomarkers
+
         [RequiredOnFinalized]
         [Display(Name = "Were CSF biomarkers used in the etiologic diagnosis?")]
         public int? DXCSFBIO { get; set; }
-
-
-        // 2. CSF Biomarkers
 
         [Display(Name = "p-tau 181/ Aβ42 used in diagnosis")]
         public int? DXPT181AB { get; set; }
@@ -126,6 +128,7 @@ namespace UDS.Net.Forms.Models.UDS4
         [Display(Name = "Was the CSF sample used in the diagnosis from a date within +/- 12 months of the current UDS visit?")]
         public int? OCSFINT { get; set; }
 
+
         // 3. Amyloid PET
 
         [RequiredOnFinalized]
@@ -149,6 +152,7 @@ namespace UDS.Net.Forms.Models.UDS4
         [RequiredIf(nameof(DXAPET), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "Was the amyloid PET scan used in the diagnosis from a date within +/- 12 months of the current UDS visit?")]
         public int? APETINT { get; set; }
+
 
         // 4. Tau PET
 
@@ -198,6 +202,9 @@ namespace UDS.Net.Forms.Models.UDS4
         [Display(Name = "Imaging result - Infarction on MRI")]
         public int? IMGRSINF { get; set; }
 
+        // These are checkbox-style fields. Their visibility depends on IMGRSINF = 1.
+        // They are not independently required by the original specification.
+
         [Display(Name = "Imaging result - Infarction on MRI - Lacunar")]
         public int? IMGRSINFLC { get; set; }
 
@@ -224,6 +231,7 @@ namespace UDS.Net.Forms.Models.UDS4
         [RequiredIf(nameof(INFORISCH), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "Was the imaging scan used in the diagnosis from a date within +/- 12 months of the current UDS visit?")]
         public int? IMGRSINT { get; set; }
+
 
         // 6. αSyn-SAA
 
@@ -260,6 +268,7 @@ namespace UDS.Net.Forms.Models.UDS4
         [Display(Name = "Did the participant meet the AA biological biomarker criteria for Alzheimer's based on a positive Core 1 biomarker?")]
         public int? AACRITMET { get; set; }
 
+
         // 8. Core 1 Biomarker Selection
 
         [Display(Name = "Which Core 1 biomarker was used to make this determination - Amyloid PET")]
@@ -287,6 +296,9 @@ namespace UDS.Net.Forms.Models.UDS4
         [Display(Name = "Other Core 1 biomarker was used to make this determination - Specify")]
         [MaxLength(60)]
         public string? CR1OTHX { get; set; }
+
+
+        // 9. Biological and Clinical Staging
 
         [RequiredIf(nameof(AACRITMET), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "Select the biological stage of the participant")]

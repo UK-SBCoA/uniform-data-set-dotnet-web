@@ -157,6 +157,10 @@ namespace UDS.Net.Services.DomainModels
             {
                 Fields = new D1bFormFields();
             }
+            else if (Kind == "D1c")
+            {
+                Fields = new D1cFormFields();
+            }
         }
 
         // TODO field versions so comparison can be made between existing data version and version that should be used

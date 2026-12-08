@@ -440,6 +440,10 @@ namespace UDS.Net.Forms.Extensions
                 {
                     vm = ((D1bFormFields)form.Fields).ToVM(form.Id);
                 }
+                else if (form.Fields is D1cFormFields)
+                {
+                    vm = ((D1cFormFields)form.Fields).ToVM(form.Id);
+                }
             }
 
             SetFormBaseProperties(form, vm);
@@ -2056,6 +2060,113 @@ namespace UDS.Net.Forms.Extensions
 
             };
         }
+
+
+        public static D1c ToVM(this D1cFormFields fields, int formId)
+        {
+            return new D1c()
+            {
+                Id = formId,
+                AllowedFormModes = fields.FormModes.Select(f => (int)f).ToList(),
+                AllowedRemoteModalities = fields.RemoteModalities.Select(f => (int)f).ToList(),
+                AllowedNotIncludedReasonCodes = fields.NotIncludedReasonCodes.Select(f => (int)f).ToList(),
+                AllowedAdministrationCodes = fields.AdministrationFormats.Select(f => (int)f).ToList(),
+
+                // 1. Plasma Biomarkers
+                DXPLSMABIO = fields.DXPLSMABIO,
+                DXPTAU217 = fields.DXPTAU217,
+                PTAU217RS = fields.PTAU217RS,
+                PT217ANLYS = fields.PT217ANLYS,
+                PT217INT = fields.PT217INT,
+                DXPCPT217 = fields.DXPCPT217,
+                PCPT217RS = fields.PCPT217RS,
+                PCPT217INT = fields.PCPT217INT,
+                DXOTHPLSMA = fields.DXOTHPLSMA,
+                DXOTHPLSMX = fields.DXOTHPLSMX,
+                OTHPLSMARS = fields.OTHPLSMARS,
+                OPLSMANLYS = fields.OPLSMANLYS,
+                OPLSMAINT = fields.OPLSMAINT,
+
+                // 2. CSF Biomarkers
+                DXCSFBIO = fields.DXCSFBIO,
+                DXPT181AB = fields.DXPT181AB,
+                PT181ABRS = fields.PT181ABRS,
+                PT181ABAYS = fields.PT181ABAYS,
+                PT181ABINT = fields.PT181ABINT,
+                DXTTABETA = fields.DXTTABETA,
+                TTABETARS = fields.TTABETARS,
+                TTABETAINT = fields.TTABETAINT,
+                DXAB42AB40 = fields.DXAB42AB40,
+                AB42AB40RS = fields.AB42AB40RS,
+                AB42AB40AY = fields.AB42AB40AY,
+                AB42AB40IT = fields.AB42AB40IT,
+                DXOTHCSF = fields.DXOTHCSF,
+                DXOTHCSFX = fields.DXOTHCSFX,
+                OTHCSFRS = fields.OTHCSFRS,
+                OCSFANLYS = fields.OCSFANLYS,
+                OCSFINT = fields.OCSFINT,
+
+                // 3. Amyloid PET
+                DXAPET = fields.DXAPET,
+                APETRS = fields.APETRS,
+                APETVIS = fields.APETVIS,
+                APETQUANT = fields.APETQUANT,
+                APETANLYS = fields.APETANLYS,
+                APETINT = fields.APETINT,
+
+                // 4. Tau PET
+                DXTAUPET = fields.DXTAUPET,
+                TPETMTLRS = fields.TPETMTLRS,
+                TPETMTLVIS = fields.TPETMTLVIS,
+                TPETMTLQNT = fields.TPETMTLQNT,
+                TPETMTLAYS = fields.TPETMTLAYS,
+                TPETNEORS = fields.TPETNEORS,
+                TPETNEOVIS = fields.TPETNEOVIS,
+                TPETNEOQNT = fields.TPETNEOQNT,
+                TPETNEOAYS = fields.TPETNEOAYS,
+                DXTAUPTINT = fields.DXTAUPTINT,
+
+                // 5. MRI / Ischemia / CAA
+                INFORISCH = fields.INFORISCH,
+                IMGRSINF = fields.IMGRSINF,
+                IMGRSINFLC = fields.IMGRSINFLC,
+                IMGRSINFCT = fields.IMGRSINFCT,
+                IMGRSMICR = fields.IMGRSMICR,
+                IMGRSWMH = fields.IMGRSWMH,
+                IMGRSSPSID = fields.IMGRSSPSID,
+                IMGRSOTH = fields.IMGRSOTH,
+                IMGRSOTHX = fields.IMGRSOTHX,
+                IMGRSINT = fields.IMGRSINT,
+
+                // 6. Alpha Synuclein Seed Amplification Assay
+                DXASYN = fields.DXASYN,
+                ASYNRS = fields.ASYNRS,
+                ASYNASSAY = fields.ASYNASSAY,
+                ASYNASSAYX = fields.ASYNASSAYX,
+                ASYNANLYSX = fields.ASYNANLYSX,
+                ASYNINT = fields.ASYNINT,
+
+                // 7. AA Biological Biomarker Criteria
+                AACRITMET = fields.AACRITMET,
+
+                // 8. Core 1 Biomarker Selection
+                CR1APET = fields.CR1APET,
+                CR1PTAU217 = fields.CR1PTAU217,
+                CR1PCPT217 = fields.CR1PCPT217,
+                CR1PT181AB = fields.CR1PT181AB,
+                CR1TTABETA = fields.CR1TTABETA,
+                C1AB42AB40 = fields.C1AB42AB40,
+                CR1OTH = fields.CR1OTH,
+                CR1OTHX = fields.CR1OTHX,
+
+                // 9. Biological Stage
+                BIOSTAGE = fields.BIOSTAGE,
+
+                // 10. Clinical AD Stage
+                CLINSTAGE = fields.CLINSTAGE
+            };
+        }
+
     }
 }
 

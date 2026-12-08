@@ -73,6 +73,7 @@ namespace UDS.Net.Forms.Pages.UDS4
             new RadioListItem("Unable to determine stage (e.g., missing biomarkers)", "9")
         };
 
+        /****************** Question 1 ******************/
         public Dictionary<string, UIBehavior> DXPLSMABIOUIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior {
@@ -102,6 +103,7 @@ namespace UDS.Net.Forms.Pages.UDS4
             } },
         };
 
+        /****************** Question 1a ******************/
         public Dictionary<string, UIBehavior> DXPTau217UIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior {
@@ -122,6 +124,7 @@ namespace UDS.Net.Forms.Pages.UDS4
             } },
         };
 
+        /****************** Question 1b ******************/
         public Dictionary<string, UIBehavior> DXPCpt217UIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior {
@@ -140,6 +143,7 @@ namespace UDS.Net.Forms.Pages.UDS4
             } },
         };
 
+        /****************** Question 1c ******************/
         public Dictionary<string, UIBehavior> DXOthPlsmaUIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior {
@@ -162,6 +166,7 @@ namespace UDS.Net.Forms.Pages.UDS4
             } },
         };
 
+        /****************** Question 2 ******************/
         public Dictionary<string, UIBehavior> DXCSFBIOUIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior {
@@ -196,6 +201,7 @@ namespace UDS.Net.Forms.Pages.UDS4
             } },
         };
 
+        /****************** Question 2a ******************/
         public Dictionary<string, UIBehavior> DXPt181ABUIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior {
@@ -216,6 +222,7 @@ namespace UDS.Net.Forms.Pages.UDS4
             } },
         };
 
+        /****************** Question 2b ******************/
         public Dictionary<string, UIBehavior> DXTtabetaUIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior {
@@ -234,6 +241,7 @@ namespace UDS.Net.Forms.Pages.UDS4
             } },
         };
 
+        /****************** Question 2c ******************/
         public Dictionary<string, UIBehavior> DXAb42Ab40UIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior {
@@ -254,6 +262,7 @@ namespace UDS.Net.Forms.Pages.UDS4
             } },
         };
 
+        /****************** Question 2d ******************/
         public Dictionary<string, UIBehavior> DXOthCsfUIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior {
@@ -276,6 +285,7 @@ namespace UDS.Net.Forms.Pages.UDS4
             } },
         };
 
+        /****************** Question 3 ******************/
         public Dictionary<string, UIBehavior> DXApetUIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior {
@@ -300,6 +310,7 @@ namespace UDS.Net.Forms.Pages.UDS4
             } },
         };
 
+        /****************** Question 4 ******************/
         public Dictionary<string, UIBehavior> DXTaupetUIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior {
@@ -310,7 +321,7 @@ namespace UDS.Net.Forms.Pages.UDS4
                     new UIDisableAttribute("D1c.TPETMTLQNT"),
                     new UIDisableAttribute("D1c.TPETMTLAYS"),
                     new UIDisableAttribute("D1c.TPETNEORS"),
-                    new UIDisableAttribute("D1c.TPETNEOVIS"),
+                    new UIDisableAttribute("D1c.TPETNEOVIS"),       
                     new UIDisableAttribute("D1c.TPETNEOQNT"),
                     new UIDisableAttribute("D1c.TPETNEOAYS"),
                     new UIDisableAttribute("D1c.DXTAUPTINT"),
@@ -332,6 +343,7 @@ namespace UDS.Net.Forms.Pages.UDS4
             } },
         };
 
+        /****************** Question 5 ******************/
         public Dictionary<string, UIBehavior> InforischUIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior {
@@ -361,12 +373,33 @@ namespace UDS.Net.Forms.Pages.UDS4
             } },
         };
 
+        /****************** Question 5a1 ******************/
+        public Dictionary<string, UIBehavior> ImgrsinfUIBehavior = new Dictionary<string, UIBehavior>
+        {
+            { "0", new UIBehavior {
+                PropertyAttributes = new List<UIPropertyAttributes>
+                {
+                    new UIDisableAttribute("D1c.IMGRSINFLC"),
+                    new UIDisableAttribute("D1c.IMGRSINFCT"),
+                }
+            } },
+            { "1", new UIBehavior {
+                PropertyAttributes = new List<UIPropertyAttributes>
+                {
+                    new UIEnableAttribute("D1c.IMGRSINFLC"),
+                    new UIEnableAttribute("D1c.IMGRSINFCT"),
+                }
+            } },
+        };
+
+        /****************** Question 5a5 ******************/
         public Dictionary<string, UIBehavior> ImgrsothUIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior { PropertyAttribute = new UIDisableAttribute("D1c.IMGRSOTHX") } },
             { "1", new UIBehavior { PropertyAttribute = new UIEnableAttribute("D1c.IMGRSOTHX") } },
         };
 
+        /****************** Question 6 ******************/
         public Dictionary<string, UIBehavior> DXAsynUIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior {
@@ -390,12 +423,14 @@ namespace UDS.Net.Forms.Pages.UDS4
             } },
         };
 
+        /****************** Question 6b ******************/
         public Dictionary<string, UIBehavior> AsynassayUIBehavior = new Dictionary<string, UIBehavior>
         {
             { "1", new UIBehavior { PropertyAttribute = new UIDisableAttribute("D1c.ASYNASSAYX") } },
             { "2", new UIBehavior { PropertyAttribute = new UIEnableAttribute("D1c.ASYNASSAYX") } },
         };
 
+        /****************** Question 7 ******************/
         public Dictionary<string, UIBehavior> AacritmetUIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior {
@@ -429,6 +464,7 @@ namespace UDS.Net.Forms.Pages.UDS4
             } },
         };
 
+        /****************** Question 8g ******************/
         public Dictionary<string, UIBehavior> Cr1othUIBehavior = new Dictionary<string, UIBehavior>
         {
             { "0", new UIBehavior { PropertyAttribute = new UIDisableAttribute("D1c.CR1OTHX") } },

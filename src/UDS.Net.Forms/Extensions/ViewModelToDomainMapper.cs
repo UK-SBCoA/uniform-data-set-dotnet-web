@@ -192,6 +192,8 @@ namespace UDS.Net.Forms.Extensions
                 fields = ((D1a)vm).GetFormFields(vm.PacketKind);
             else if (vm is D1b)
                 fields = ((D1b)vm).GetFormFields(vm.PacketKind);
+            else if (vm is D1c)
+                fields = ((D1c)vm).GetFormFields(vm.PacketKind);
 
             return new Form(vm.VisitId, vm.Id, vm.Title, vm.Kind, vm.Status, vm.FRMDATE, vm.INITIALS, vm.LANG, vm.MODE, vm.RMREAS, vm.RMMODE, vm.NOT, vm.ADMIN, vm.CreatedAt, vm.CreatedBy, vm.ModifiedBy, vm.DeletedBy, vm.IsDeleted, fields);
         }
@@ -1304,6 +1306,105 @@ namespace UDS.Net.Forms.Extensions
                 OTHCOG = vm.OTHCOG,
                 OTHCOGIF = vm.OTHCOGIF,
                 OTHCOGX = vm.OTHCOGX
+            };
+        }
+
+        public static IFormFields GetFormFields(this D1c vm, PacketKind packetKind)
+        {
+            return new D1cFormFields
+            {
+                // 1. Plasma Biomarkers
+                DXPLSMABIO = vm.DXPLSMABIO,
+                DXPTAU217 = vm.DXPTAU217,
+                PTAU217RS = vm.PTAU217RS,
+                PT217ANLYS = vm.PT217ANLYS,
+                PT217INT = vm.PT217INT,
+                DXPCPT217 = vm.DXPCPT217,
+                PCPT217RS = vm.PCPT217RS,
+                PCPT217INT = vm.PCPT217INT,
+                DXOTHPLSMA = vm.DXOTHPLSMA,
+                DXOTHPLSMX = vm.DXOTHPLSMX,
+                OTHPLSMARS = vm.OTHPLSMARS,
+                OPLSMANLYS = vm.OPLSMANLYS,
+                OPLSMAINT = vm.OPLSMAINT,
+
+                // 2. CSF Biomarkers
+                DXCSFBIO = vm.DXCSFBIO,
+                DXPT181AB = vm.DXPT181AB,
+                PT181ABRS = vm.PT181ABRS,
+                PT181ABAYS = vm.PT181ABAYS,
+                PT181ABINT = vm.PT181ABINT,
+                DXTTABETA = vm.DXTTABETA,
+                TTABETARS = vm.TTABETARS,
+                TTABETAINT = vm.TTABETAINT,
+                DXAB42AB40 = vm.DXAB42AB40,
+                AB42AB40RS = vm.AB42AB40RS,
+                AB42AB40AY = vm.AB42AB40AY,
+                AB42AB40IT = vm.AB42AB40IT,
+                DXOTHCSF = vm.DXOTHCSF,
+                DXOTHCSFX = vm.DXOTHCSFX,
+                OTHCSFRS = vm.OTHCSFRS,
+                OCSFANLYS = vm.OCSFANLYS,
+                OCSFINT = vm.OCSFINT,
+
+                // 3. Amyloid PET
+                DXAPET = vm.DXAPET,
+                APETRS = vm.APETRS,
+                APETVIS = vm.APETVIS,
+                APETQUANT = vm.APETQUANT,
+                APETANLYS = vm.APETANLYS,
+                APETINT = vm.APETINT,
+
+                // 4. Tau PET
+                DXTAUPET = vm.DXTAUPET,
+                TPETMTLRS = vm.TPETMTLRS,
+                TPETMTLVIS = vm.TPETMTLVIS,
+                TPETMTLQNT = vm.TPETMTLQNT,
+                TPETMTLAYS = vm.TPETMTLAYS,
+                TPETNEORS = vm.TPETNEORS,
+                TPETNEOVIS = vm.TPETNEOVIS,
+                TPETNEOQNT = vm.TPETNEOQNT,
+                TPETNEOAYS = vm.TPETNEOAYS,
+                DXTAUPTINT = vm.DXTAUPTINT,
+
+                // 5. MRI / Ischemia / CAA
+                INFORISCH = vm.INFORISCH,
+                IMGRSINF = vm.IMGRSINF,
+                IMGRSINFLC = vm.IMGRSINFLC,
+                IMGRSINFCT = vm.IMGRSINFCT,
+                IMGRSMICR = vm.IMGRSMICR,
+                IMGRSWMH = vm.IMGRSWMH,
+                IMGRSSPSID = vm.IMGRSSPSID,
+                IMGRSOTH = vm.IMGRSOTH,
+                IMGRSOTHX = vm.IMGRSOTHX,
+                IMGRSINT = vm.IMGRSINT,
+
+                // 6. Alpha Synuclein Seed Amplification Assay
+                DXASYN = vm.DXASYN,
+                ASYNRS = vm.ASYNRS,
+                ASYNASSAY = vm.ASYNASSAY,
+                ASYNASSAYX = vm.ASYNASSAYX,
+                ASYNANLYSX = vm.ASYNANLYSX,
+                ASYNINT = vm.ASYNINT,
+
+                // 7. AA Biological Biomarker Criteria
+                AACRITMET = vm.AACRITMET,
+
+                // 8. Core 1 Biomarker Selection
+                CR1APET = vm.CR1APET,
+                CR1PTAU217 = vm.CR1PTAU217,
+                CR1PCPT217 = vm.CR1PCPT217,
+                CR1PT181AB = vm.CR1PT181AB,
+                CR1TTABETA = vm.CR1TTABETA,
+                C1AB42AB40 = vm.C1AB42AB40,
+                CR1OTH = vm.CR1OTH,
+                CR1OTHX = vm.CR1OTHX,
+
+                // 9. Biological Stage
+                BIOSTAGE = vm.BIOSTAGE,
+
+                // 10. Clinical AD Stage
+                CLINSTAGE = vm.CLINSTAGE
             };
         }
     }
