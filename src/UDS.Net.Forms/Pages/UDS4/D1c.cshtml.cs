@@ -73,6 +73,13 @@ namespace UDS.Net.Forms.Pages.UDS4
             new RadioListItem("Unable to determine stage (e.g., missing biomarkers)", "9")
         };
 
+        public List<RadioListItem> PETAnalysisLocationListItems { get; set; } = new List<RadioListItem>
+        {
+            new RadioListItem("Central (CLARiTI, ADNI, LEADS, SCAN)", "1"),
+            new RadioListItem("Local or other interpretation (e.g., other clinical trials)", "2"),
+            new RadioListItem("Unknown", "9")
+        };
+
         /****************** Question 1 ******************/
         public Dictionary<string, UIBehavior> DXPLSMABIOUIBehavior = new Dictionary<string, UIBehavior>
         {
