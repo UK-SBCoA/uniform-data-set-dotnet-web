@@ -247,6 +247,15 @@ namespace UDS.Net.Web.MVC.Services
 
             return dto.ToDomain(username);
         }
+
+        public async Task<Dictionary<string,string>> GetFormVariableValues(string username, int visitId, string[] formKind, string[] variableName)
+        {
+            var visit = await GetByIdWithForms(username, visitId, formKind);
+
+
+            throw new NotImplementedException();
+        }
+
     }
 }
 
