@@ -5,357 +5,410 @@
     string rowCSS = "sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6";
 }
 
-<div>
-    <p class="mt-1 text-sm text-gray-500">
-        INSTRUCTIONS: This form is to be completed by the clinician.
-        Please indicate whether plasma biomarkers were used to inform
-        the etiologic diagnosis and complete the related questions.
+
+<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
+
+<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6">
+    <a name="section-1"></a>
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-300">
+        <h3 class="ml-2 mt-2 font-semibold text-sm text-gray-700 uppercase">Section 1</h3>
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            Categorization of fluid analyte and imaging biomarkers
+        </p>
+    </div>
+
+    <p class="mt-2 text-sm text-gray-900">
+        Biomarkers are categorized in this section based on four criteria:<br>
+        1. Identify three broad mechanistic groupings<br>
+        2. Subclassify based on the proteinopathy or pathophysiologic pathway that each biomarker measures (e.g., A, T, N, etc.)<br>
+        3. Within the Core category, distinguish between Core 1 and Core 2 biomarkers<br>
+        4. Imaging and fluid analyte biomarkers are listed separately within each category
     </p>
 </div>
 
-<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
-    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-300">
-        <h3 class="ml-2 mt-2 font-semibold text-sm text-gray-700 uppercase">
-            Section 1
-        </h3>
-        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
-            Plasma Biomarkers
-        </p>
+<!-- CORE BIOMARKERS -->
+<div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-200">
+    <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+        Core Biomarkers
+    </p>
+</div>
+
+<!-- CORE 1 -->
+<div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-100">
+    <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+        Core 1
+    </p>
+</div>
+
+<div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-300">
+    <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+        A (A? proteinopathy) and T1 (phosphorylated and secreted AD tau)
+    </p>
+</div>
+
+<div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-200">
+    <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+        CSF or plasma analytes
+    </p>
+</div>
+
+<!-- PLASMA -->
+<div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-100">
+    <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+        Plasma
+    </p>
+</div>
+
+<!-- QUESTION 1: Plasma biomarkers -->
+
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.DXPLSMABIO">
+        <span class="counter"></span>
+        @Html.DisplayNameFor(m => m.D1c.DXPLSMABIO)
+    </label>
+
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.DXPLSMABIO"></p>
+
+        <radio-button-group
+            id="@Html.IdFor(m => m.D1c.DXPLSMABIO)"
+            for="@Model.D1c.DXPLSMABIO"
+            items="Model.SimpleNoYesListItems"
+            ui-behaviors="Model.DXPLSMABIOUIBehavior">
+        </radio-button-group>
+
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.DXPLSMABIO"></span>
+
+        <submission-error location="DXPLSMABIO"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.DXPLSMABIO">
-            <span class="counter"></span>
-            @Html.DisplayNameFor(m => m.D1c.DXPLSMABIO)
-        </label>
+<!-- 1a. p-tau 217 -->
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.DXPLSMABIO"></p>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.DXPTAU217">
+        <span class="subcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.DXPTAU217)
+    </label>
 
-            <radio-button-group
-                id="@Html.IdFor(m => m.D1c.DXPLSMABIO)"
-                for="@Model.D1c.DXPLSMABIO"
-                items="Model.SimpleNoYesListItems"
-                ui-behaviors="Model.DXPLSMABIOUIBehavior">
-            </radio-button-group>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.DXPTAU217"></p>
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.DXPLSMABIO"></span>
+        <radio-button-group
+            id="@Html.IdFor(m => m.D1c.DXPTAU217)"
+            for="@Model.D1c.DXPTAU217"
+            items="Model.SimpleNoYesListItems"
+            ui-behaviors="Model.DXPTau217UIBehavior">
+        </radio-button-group>
 
-            <submission-error location="DXPLSMABIO"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.DXPTAU217"></span>
+
+        <submission-error location="DXPTAU217"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <!-- 1a. p-tau 217 -->
+<!-- 1a1. p-tau 217 result -->
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.DXPTAU217">
-            <span class="subcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.DXPTAU217)
-        </label>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6 subsubcounterreset">
+    <label asp-for="D1c.PTAU217RS">
+        <span class="subsubcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.PTAU217RS)
+    </label>
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.DXPTAU217"></p>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.PTAU217RS"></p>
 
-            <radio-button-group
-                id="@Html.IdFor(m => m.D1c.DXPTAU217)"
-                for="@Model.D1c.DXPTAU217"
-                items="Model.SimpleNoYesListItems"
-                ui-behaviors="Model.DXPTau217UIBehavior">
-            </radio-button-group>
+        <radio-button-group
+            id="@Html.IdFor(m => m.D1c.PTAU217RS)"
+            for="@Model.D1c.PTAU217RS"
+            items="Model.FindingsListItems">
+        </radio-button-group>
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.DXPTAU217"></span>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.PTAU217RS"></span>
 
-            <submission-error location="DXPTAU217"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <submission-error location="PTAU217RS"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6 subsubcounterreset">
-        <label asp-for="D1c.PTAU217RS">
-            <span class="subsubcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.PTAU217RS)
-        </label>
+<!-- 1a2. p-tau 217 analysis location -->
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.PTAU217RS"></p>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.PT217ANLYS">
+        <span class="subsubcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.PT217ANLYS)
+    </label>
 
-            <radio-button-group
-                id="@Html.IdFor(m => m.D1c.PTAU217RS)"
-                for="@Model.D1c.PTAU217RS"
-                items="Model.FindingsListItems">
-            </radio-button-group>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.PT217ANLYS"></p>
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.PTAU217RS"></span>
+        <radio-button-group
+            id="@Html.IdFor(m => m.D1c.PT217ANLYS)"
+            for="@Model.D1c.PT217ANLYS"
+            items="Model.AnalysisLocationListItems">
+        </radio-button-group>
 
-            <submission-error location="PTAU217RS"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.PT217ANLYS"></span>
+
+        <submission-error location="PT217ANLYS"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.PT217ANLYS">
-            <span class="subsubcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.PT217ANLYS)
-        </label>
+<!-- 1a3. p-tau 217 sample date -->
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.PT217ANLYS"></p>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.PT217INT">
+        <span class="subsubcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.PT217INT)
+    </label>
 
-            <radio-button-group
-                id="@Html.IdFor(m => m.D1c.PT217ANLYS)"
-                for="@Model.D1c.PT217ANLYS"
-                items="Model.AnalysisLocationListItems">
-            </radio-button-group>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.PT217INT"></p>
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.PT217ANLYS"></span>
+        <radio-button-group
+            id="@Html.IdFor(m => m.D1c.PT217INT)"
+            for="@Model.D1c.PT217INT"
+            items="Model.DateWithinListItems">
+        </radio-button-group>
 
-            <submission-error location="PT217ANLYS"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.PT217INT"></span>
+
+        <submission-error location="PT217INT"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.PT217INT">
-            <span class="subsubcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.PT217INT)
-        </label>
+<!-- 1b. %p-tau 217 -->
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.PT217INT"></p>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.DXPCPT217">
+        <span class="subcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.DXPCPT217)
+    </label>
 
-            <radio-button-group
-                id="@Html.IdFor(m => m.D1c.PT217INT)"
-                for="@Model.D1c.PT217INT"
-                items="Model.DateWithinListItems">
-            </radio-button-group>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.DXPCPT217"></p>
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.PT217INT"></span>
+        <radio-button-group
+            id="@Html.IdFor(m => m.D1c.DXPCPT217)"
+            for="@Model.D1c.DXPCPT217"
+            items="Model.SimpleNoYesListItems"
+            ui-behaviors="Model.DXPCpt217UIBehavior">
+        </radio-button-group>
 
-            <submission-error location="PT217INT"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.DXPCPT217"></span>
+
+        <submission-error location="DXPCPT217"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <!-- 1b. %p-tau 217 -->
+<!-- 1b1. %p-tau 217 result -->
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.DXPCPT217">
-            <span class="subcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.DXPCPT217)
-        </label>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6 subsubcounterreset">
+    <label asp-for="D1c.PCPT217RS">
+        <span class="subsubcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.PCPT217RS)
+    </label>
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.DXPCPT217"></p>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.PCPT217RS"></p>
 
-            <radio-button-group
-                id="@Html.IdFor(m => m.D1c.DXPCPT217)"
-                for="@Model.D1c.DXPCPT217"
-                items="Model.SimpleNoYesListItems"
-                ui-behaviors="Model.DXPCpt217UIBehavior">
-            </radio-button-group>
+        <radio-button-group
+            id="@Html.IdFor(m => m.D1c.PCPT217RS)"
+            for="@Model.D1c.PCPT217RS"
+            items="Model.FindingsListItems">
+        </radio-button-group>
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.DXPCPT217"></span>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.PCPT217RS"></span>
 
-            <submission-error location="DXPCPT217"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <submission-error location="PCPT217RS"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6 subsubcounterreset">
-        <label asp-for="D1c.PCPT217RS">
-            <span class="subsubcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.PCPT217RS)
-        </label>
+<!-- 1b2. %p-tau 217 sample date -->
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.PCPT217RS"></p>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.PCPT217INT">
+        <span class="subsubcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.PCPT217INT)
+    </label>
 
-            <radio-button-group
-                id="@Html.IdFor(m => m.D1c.PCPT217RS)"
-                for="@Model.D1c.PCPT217RS"
-                items="Model.FindingsListItems">
-            </radio-button-group>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.PCPT217INT"></p>
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.PCPT217RS"></span>
+        <radio-button-group
+            id="@Html.IdFor(m => m.D1c.PCPT217INT)"
+            for="@Model.D1c.PCPT217INT"
+            items="Model.DateWithinListItems">
+        </radio-button-group>
 
-            <submission-error location="PCPT217RS"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.PCPT217INT"></span>
+
+        <submission-error location="PCPT217INT"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.PCPT217INT">
-            <span class="subsubcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.PCPT217INT)
-        </label>
+<!-- 1c. Other plasma biomarker -->
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.PCPT217INT"></p>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.DXOTHPLSMA">
+        <span class="subcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.DXOTHPLSMA)
+    </label>
 
-            <radio-button-group
-                id="@Html.IdFor(m => m.D1c.PCPT217INT)"
-                for="@Model.D1c.PCPT217INT"
-                items="Model.DateWithinListItems">
-            </radio-button-group>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.DXOTHPLSMA"></p>
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.PCPT217INT"></span>
+        <radio-button-group
+            id="@Html.IdFor(m => m.D1c.DXOTHPLSMA)"
+            for="@Model.D1c.DXOTHPLSMA"
+            items="Model.SimpleNoYesListItems"
+            ui-behaviors="Model.DXOthPlsmaUIBehavior">
+        </radio-button-group>
 
-            <submission-error location="PCPT217INT"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.DXOTHPLSMA"></span>
+
+        <submission-error location="DXOTHPLSMA"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <!-- 1c. Other plasma biomarker -->
+<!-- 1c. Specify other plasma biomarker -->
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.DXOTHPLSMA">
-            <span class="subcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.DXOTHPLSMA)
-        </label>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6 subsubcounterreset">
+    <label asp-for="D1c.DXOTHPLSMX">
+        <span class="subsubcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.DXOTHPLSMX)
+    </label>
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.DXOTHPLSMA"></p>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.DXOTHPLSMX"></p>
 
-            <radio-button-group
-                id="@Html.IdFor(m => m.D1c.DXOTHPLSMA)"
-                for="@Model.D1c.DXOTHPLSMA"
-                items="Model.SimpleNoYesListItems"
-                ui-behaviors="Model.DXOthPlsmaUIBehavior">
-            </radio-button-group>
+        <input asp-for="D1c.DXOTHPLSMX" />
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.DXOTHPLSMA"></span>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.DXOTHPLSMX"></span>
 
-            <submission-error location="DXOTHPLSMA"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <submission-error location="DXOTHPLSMX"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6 subsubcounterreset">
-        <label asp-for="D1c.DXOTHPLSMX">
-            <span class="subsubcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.DXOTHPLSMX)
-        </label>
+<!-- 1c2. Other plasma biomarker result -->
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.DXOTHPLSMX"></p>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.OTHPLSMARS">
+        <span class="subsubcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.OTHPLSMARS)
+    </label>
 
-            <input asp-for="D1c.DXOTHPLSMX" />
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.OTHPLSMARS"></p>
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.DXOTHPLSMX"></span>
+        <radio-button-group
+            id="@Html.IdFor(m => m.D1c.OTHPLSMARS)"
+            for="@Model.D1c.OTHPLSMARS"
+            items="Model.FindingsListItems">
+        </radio-button-group>
 
-            <submission-error location="DXOTHPLSMX"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.OTHPLSMARS"></span>
+
+        <submission-error location="OTHPLSMARS"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.OTHPLSMARS">
-            <span class="subsubcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.OTHPLSMARS)
-        </label>
+<!-- 1c3. Other plasma biomarker analysis location -->
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.OTHPLSMARS"></p>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.OPLSMANLYS">
+        <span class="subsubcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.OPLSMANLYS)
+    </label>
 
-            <radio-button-group
-                id="@Html.IdFor(m => m.D1c.OTHPLSMARS)"
-                for="@Model.D1c.OTHPLSMARS"
-                items="Model.FindingsListItems">
-            </radio-button-group>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.OPLSMANLYS"></p>
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.OTHPLSMARS"></span>
+        <radio-button-group
+            id="@Html.IdFor(m => m.D1c.OPLSMANLYS)"
+            for="@Model.D1c.OPLSMANLYS"
+            items="Model.AnalysisLocationListItems">
+        </radio-button-group>
 
-            <submission-error location="OTHPLSMARS"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.OPLSMANLYS"></span>
+
+        <submission-error location="OPLSMANLYS"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.OPLSMANLYS">
-            <span class="subsubcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.OPLSMANLYS)
-        </label>
+<!-- 1c4. Other plasma biomarker sample date -->
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.OPLSMANLYS"></p>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.OPLSMAINT">
+        <span class="subsubcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.OPLSMAINT)
+    </label>
 
-            <radio-button-group
-                id="@Html.IdFor(m => m.D1c.OPLSMANLYS)"
-                for="@Model.D1c.OPLSMANLYS"
-                items="Model.AnalysisLocationListItems">
-            </radio-button-group>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.OPLSMAINT"></p>
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.OPLSMANLYS"></span>
+        <radio-button-group
+            id="@Html.IdFor(m => m.D1c.OPLSMAINT)"
+            for="@Model.D1c.OPLSMAINT"
+            items="Model.DateWithinListItems">
+        </radio-button-group>
 
-            <submission-error location="OPLSMANLYS"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
-    </div>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.OPLSMAINT"></span>
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.OPLSMAINT">
-            <span class="subsubcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.OPLSMAINT)
-        </label>
-
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.OPLSMAINT"></p>
-
-            <radio-button-group
-                id="@Html.IdFor(m => m.D1c.OPLSMAINT)"
-                for="@Model.D1c.OPLSMAINT"
-                items="Model.DateWithinListItems">
-            </radio-button-group>
-
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.OPLSMAINT"></span>
-
-            <submission-error location="OPLSMAINT"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <submission-error location="OPLSMAINT"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
 </div>
 
 
-<!-- SECTION 2: CSF Biomarkers -->
 
+<!-- CSF Biomarkers -->
 <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
-    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-300">
-        <h3 class="ml-2 mt-2 font-semibold text-sm text-gray-700 uppercase">
-            Section 2
-        </h3>
+
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-100">
         <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
-            CSF Biomarkers
+            CSF
         </p>
     </div>
 
-    <!-- Question 2 -->
+    <!-- Question 2: CSF Biomarkers Used -->
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
         <label asp-for="D1c.DXCSFBIO">
@@ -367,10 +420,11 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.DXCSFBIO"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.DXCSFBIO)"
-                                for="@Model.D1c.DXCSFBIO"
-                                items="Model.SimpleNoYesListItems"
-                                ui-behaviors="Model.DXCSFBIOUIBehavior">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.DXCSFBIO)"
+                for="@Model.D1c.DXCSFBIO"
+                items="Model.SimpleNoYesListItems"
+                ui-behaviors="Model.DXCSFBIOUIBehavior">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -393,10 +447,11 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.DXPT181AB"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.DXPT181AB)"
-                                for="@Model.D1c.DXPT181AB"
-                                items="Model.SimpleNoYesListItems"
-                                ui-behaviors="Model.DXPt181ABUIBehavior">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.DXPT181AB)"
+                for="@Model.D1c.DXPT181AB"
+                items="Model.SimpleNoYesListItems"
+                ui-behaviors="Model.DXPt181ABUIBehavior">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -406,6 +461,8 @@
                               errors="Model.BaseForm.UnresolvedErrors" />
         </div>
     </div>
+
+    <!-- 2a1. p-tau 181/A?42 Result -->
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6 subsubcounterreset">
         <label asp-for="D1c.PT181ABRS">
@@ -417,9 +474,10 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.PT181ABRS"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.PT181ABRS)"
-                                for="@Model.D1c.PT181ABRS"
-                                items="Model.FindingsListItems">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.PT181ABRS)"
+                for="@Model.D1c.PT181ABRS"
+                items="Model.FindingsListItems">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -429,6 +487,8 @@
                               errors="Model.BaseForm.UnresolvedErrors" />
         </div>
     </div>
+
+    <!-- 2a2. Analysis Location -->
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
         <label asp-for="D1c.PT181ABAYS">
@@ -440,9 +500,10 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.PT181ABAYS"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.PT181ABAYS)"
-                                for="@Model.D1c.PT181ABAYS"
-                                items="Model.AnalysisLocationListItems">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.PT181ABAYS)"
+                for="@Model.D1c.PT181ABAYS"
+                items="Model.AnalysisLocationListItems">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -452,6 +513,8 @@
                               errors="Model.BaseForm.UnresolvedErrors" />
         </div>
     </div>
+
+    <!-- 2a3. Date Within +/- 12 Months -->
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
         <label asp-for="D1c.PT181ABINT">
@@ -463,9 +526,10 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.PT181ABINT"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.PT181ABINT)"
-                                for="@Model.D1c.PT181ABINT"
-                                items="Model.DateWithinListItems">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.PT181ABINT)"
+                for="@Model.D1c.PT181ABINT"
+                items="Model.DateWithinListItems">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -488,10 +552,11 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.DXTTABETA"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.DXTTABETA)"
-                                for="@Model.D1c.DXTTABETA"
-                                items="Model.SimpleNoYesListItems"
-                                ui-behaviors="Model.DXTtabetaUIBehavior">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.DXTTABETA)"
+                for="@Model.D1c.DXTTABETA"
+                items="Model.SimpleNoYesListItems"
+                ui-behaviors="Model.DXTtabetaUIBehavior">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -501,6 +566,8 @@
                               errors="Model.BaseForm.UnresolvedErrors" />
         </div>
     </div>
+
+    <!-- 2b1. t-tau/A?42 Result -->
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6 subsubcounterreset">
         <label asp-for="D1c.TTABETARS">
@@ -512,9 +579,10 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.TTABETARS"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.TTABETARS)"
-                                for="@Model.D1c.TTABETARS"
-                                items="Model.FindingsListItems">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.TTABETARS)"
+                for="@Model.D1c.TTABETARS"
+                items="Model.FindingsListItems">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -524,6 +592,8 @@
                               errors="Model.BaseForm.UnresolvedErrors" />
         </div>
     </div>
+
+    <!-- 2b2. Date Within +/- 12 Months -->
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
         <label asp-for="D1c.TTABETAINT">
@@ -535,9 +605,10 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.TTABETAINT"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.TTABETAINT)"
-                                for="@Model.D1c.TTABETAINT"
-                                items="Model.DateWithinListItems">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.TTABETAINT)"
+                for="@Model.D1c.TTABETAINT"
+                items="Model.DateWithinListItems">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -560,10 +631,11 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.DXAB42AB40"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.DXAB42AB40)"
-                                for="@Model.D1c.DXAB42AB40"
-                                items="Model.SimpleNoYesListItems"
-                                ui-behaviors="Model.DXAb42Ab40UIBehavior">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.DXAB42AB40)"
+                for="@Model.D1c.DXAB42AB40"
+                items="Model.SimpleNoYesListItems"
+                ui-behaviors="Model.DXAb42Ab40UIBehavior">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -573,6 +645,8 @@
                               errors="Model.BaseForm.UnresolvedErrors" />
         </div>
     </div>
+
+    <!-- 2c1. A?42/40 Result -->
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6 subsubcounterreset">
         <label asp-for="D1c.AB42AB40RS">
@@ -584,9 +658,10 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.AB42AB40RS"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.AB42AB40RS)"
-                                for="@Model.D1c.AB42AB40RS"
-                                items="Model.FindingsListItems">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.AB42AB40RS)"
+                for="@Model.D1c.AB42AB40RS"
+                items="Model.FindingsListItems">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -596,6 +671,8 @@
                               errors="Model.BaseForm.UnresolvedErrors" />
         </div>
     </div>
+
+    <!-- 2c2. Analysis Location -->
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
         <label asp-for="D1c.AB42AB40AY">
@@ -607,9 +684,10 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.AB42AB40AY"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.AB42AB40AY)"
-                                for="@Model.D1c.AB42AB40AY"
-                                items="Model.AnalysisLocationListItems">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.AB42AB40AY)"
+                for="@Model.D1c.AB42AB40AY"
+                items="Model.AnalysisLocationListItems">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -619,6 +697,8 @@
                               errors="Model.BaseForm.UnresolvedErrors" />
         </div>
     </div>
+
+    <!-- 2c3. Date Within +/- 12 Months -->
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
         <label asp-for="D1c.AB42AB40IT">
@@ -630,9 +710,10 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.AB42AB40IT"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.AB42AB40IT)"
-                                for="@Model.D1c.AB42AB40IT"
-                                items="Model.DateWithinListItems">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.AB42AB40IT)"
+                for="@Model.D1c.AB42AB40IT"
+                items="Model.DateWithinListItems">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -643,7 +724,7 @@
         </div>
     </div>
 
-    <!-- 2d. Other CSF biomarker -->
+    <!-- 2d. Other CSF Biomarker -->
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
         <label asp-for="D1c.DXOTHCSF">
@@ -655,10 +736,11 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.DXOTHCSF"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.DXOTHCSF)"
-                                for="@Model.D1c.DXOTHCSF"
-                                items="Model.SimpleNoYesListItems"
-                                ui-behaviors="Model.DXOthCsfUIBehavior">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.DXOTHCSF)"
+                for="@Model.D1c.DXOTHCSF"
+                items="Model.SimpleNoYesListItems"
+                ui-behaviors="Model.DXOthCsfUIBehavior">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -668,6 +750,8 @@
                               errors="Model.BaseForm.UnresolvedErrors" />
         </div>
     </div>
+
+    <!-- 2d1. Specify Other CSF Biomarker -->
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6 subsubcounterreset">
         <label asp-for="D1c.DXOTHCSFX">
@@ -689,6 +773,8 @@
         </div>
     </div>
 
+    <!-- 2d2. Other CSF Biomarker Result -->
+
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
         <label asp-for="D1c.OTHCSFRS">
             <span class="subsubcounter"></span>
@@ -699,9 +785,10 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.OTHCSFRS"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.OTHCSFRS)"
-                                for="@Model.D1c.OTHCSFRS"
-                                items="Model.FindingsListItems">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.OTHCSFRS)"
+                for="@Model.D1c.OTHCSFRS"
+                items="Model.FindingsListItems">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -711,6 +798,8 @@
                               errors="Model.BaseForm.UnresolvedErrors" />
         </div>
     </div>
+
+    <!-- 2d3. Analysis Location -->
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
         <label asp-for="D1c.OCSFANLYS">
@@ -722,9 +811,10 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.OCSFANLYS"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.OCSFANLYS)"
-                                for="@Model.D1c.OCSFANLYS"
-                                items="Model.AnalysisLocationListItems">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.OCSFANLYS)"
+                for="@Model.D1c.OCSFANLYS"
+                items="Model.AnalysisLocationListItems">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -734,6 +824,8 @@
                               errors="Model.BaseForm.UnresolvedErrors" />
         </div>
     </div>
+
+    <!-- 2d4. Date Within +/- 12 Months -->
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
         <label asp-for="D1c.OCSFINT">
@@ -745,9 +837,10 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.OCSFINT"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.OCSFINT)"
-                                for="@Model.D1c.OCSFINT"
-                                items="Model.DateWithinListItems">
+            <radio-button-group
+                id="@Html.IdFor(m => m.D1c.OCSFINT)"
+                for="@Model.D1c.OCSFINT"
+                items="Model.DateWithinListItems">
             </radio-button-group>
 
             <span class="mt-2 text-sm text-red-600"
@@ -757,21 +850,23 @@
                               errors="Model.BaseForm.UnresolvedErrors" />
         </div>
     </div>
+
 </div>
 
 
-<!-- SECTION 3: Amyloid PET -->
+<!-- Amyloid PET -->
 
 <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
-    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-300">
-        <h3 class="ml-2 mt-2 font-semibold text-sm text-gray-700 uppercase">
-            Section 3
-        </h3>
+            <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-200">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            Imaging
+        </p>
+    </div>
+        <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-100">
         <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
             Amyloid PET
         </p>
     </div>
-
     <!-- 3. Amyloid PET used -->
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
@@ -823,111 +918,113 @@
         </div>
     </div>
 
-    <!-- 3b1. Visual Read -->
+<!-- 3b1. Visual Read -->
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.APETVIS">
-            <span class="subcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.APETVIS)
-        </label>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.APETVIS">
+        <span class="subcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.APETVIS)
+    </label>
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.APETVIS"></p>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.APETVIS"></p>
 
-            <input asp-for="D1c.APETVIS" type="checkbox" />
+        @Html.CheckBox("D1c.APETVIS", Model.D1c.APETVIS)
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.APETVIS"></span>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.APETVIS"></span>
 
-            <submission-error location="APETVIS"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <submission-error location="APETVIS"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <!-- 3b2. Quantitative -->
+<!-- 3b2. Quantitative -->
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.APETQUANT">
-            <span class="subcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.APETQUANT)
-        </label>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.APETQUANT">
+        <span class="subcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.APETQUANT)
+    </label>
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.APETQUANT"></p>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.APETQUANT"></p>
 
-            <input asp-for="D1c.APETQUANT" type="checkbox" />
+        @Html.CheckBox("D1c.APETQUANT", Model.D1c.APETQUANT)
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.APETQUANT"></span>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.APETQUANT"></span>
 
-            <submission-error location="APETQUANT"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <submission-error location="APETQUANT"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <!-- 3c. Analysis location -->
+<!-- 3c. Analysis location -->
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.APETANLYS">
-            <span class="subcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.APETANLYS)
-        </label>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.APETANLYS">
+        <span class="subcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.APETANLYS)
+    </label>
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.APETANLYS"></p>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.APETANLYS"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.APETANLYS)"
-                                for="@Model.D1c.APETANLYS"
-                                items="Model.PETAnalysisLocationListItems">
-            </radio-button-group>
+        <radio-button-group id="@Html.IdFor(m => m.D1c.APETANLYS)"
+                            for="@Model.D1c.APETANLYS"
+                            items="Model.PETAnalysisLocationListItems">
+        </radio-button-group>
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.APETANLYS"></span>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.APETANLYS"></span>
 
-            <submission-error location="APETANLYS"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <submission-error location="APETANLYS"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 
-    <!-- 3d. Date within 12 months -->
+<!-- 3d. Date within 12 months -->
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.APETINT">
-            <span class="subcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.APETINT)
-        </label>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.APETINT">
+        <span class="subcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.APETINT)
+    </label>
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.APETINT"></p>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.APETINT"></p>
 
-            <radio-button-group id="@Html.IdFor(m => m.D1c.APETINT)"
-                                for="@Model.D1c.APETINT"
-                                items="Model.DateWithinListItems">
-            </radio-button-group>
+        <radio-button-group id="@Html.IdFor(m => m.D1c.APETINT)"
+                            for="@Model.D1c.APETINT"
+                            items="Model.DateWithinListItems">
+        </radio-button-group>
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.APETINT"></span>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.APETINT"></span>
 
-            <submission-error location="APETINT"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <submission-error location="APETINT"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 </div>
 
 
 <!-- SECTION 4: Tau PET -->
 
 <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
-    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-300">
-        <h3 class="ml-2 mt-2 font-semibold text-sm text-gray-700 uppercase">
-            Section 4
-        </h3>
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-100">
         <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
-            Tau PET
+            Core 2
+        </p>
+    </div>
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-300">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            T2 (AD tau proteinopathy)
         </p>
     </div>
 
@@ -958,6 +1055,11 @@
     </div>
 
     <!-- 4a. Tau PET MTL result -->
+        <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-300">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            MTL
+        </p>
+    </div>
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
         <label asp-for="D1c.TPETMTLRS">
@@ -994,7 +1096,7 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.TPETMTLVIS"></p>
 
-            <input asp-for="D1c.TPETMTLVIS" type="checkbox" />
+            @Html.CheckBox("D1c.TPETMTLVIS", Model.D1c.TPETMTLVIS)
 
             <span class="mt-2 text-sm text-red-600"
                   asp-validation-for="D1c.TPETMTLVIS"></span>
@@ -1016,7 +1118,7 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.TPETMTLQNT"></p>
 
-            <input asp-for="D1c.TPETMTLQNT" type="checkbox" />
+            @Html.CheckBox("D1c.TPETMTLQNT", Model.D1c.TPETMTLQNT)
 
             <span class="mt-2 text-sm text-red-600"
                   asp-validation-for="D1c.TPETMTLQNT"></span>
@@ -1051,7 +1153,11 @@
         </div>
     </div>
 
-    <!-- 4d. Tau PET Neocortical result -->
+        <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-300">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            Neocortical
+        </p>
+    </div>
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
         <label asp-for="D1c.TPETNEORS">
@@ -1088,7 +1194,7 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.TPETNEOVIS"></p>
 
-            <input asp-for="D1c.TPETNEOVIS" type="checkbox" />
+            @Html.CheckBox("D1c.TPETNEOVIS", Model.D1c.TPETNEOVIS)
 
             <span class="mt-2 text-sm text-red-600"
                   asp-validation-for="D1c.TPETNEOVIS"></span>
@@ -1110,7 +1216,7 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.TPETNEOQNT"></p>
 
-            <input asp-for="D1c.TPETNEOQNT" type="checkbox" />
+            @Html.CheckBox("D1c.TPETNEOQNT", Model.D1c.TPETNEOQNT)
 
             <span class="mt-2 text-sm text-red-600"
                   asp-validation-for="D1c.TPETNEOQNT"></span>
@@ -1119,6 +1225,8 @@
                               errors="Model.BaseForm.UnresolvedErrors" />
         </div>
     </div>
+</div>
+
 
     <!-- 4f. Tau PET Neocortical analysis location -->
 
@@ -1175,12 +1283,19 @@
 <!-- SECTION 5. MRI / Ischemia / CAA -->
 
 <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
-    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-300">
-        <h3 class="ml-2 mt-2 font-semibold text-sm text-gray-700 uppercase">
-            Section 5
-        </h3>
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-100">
         <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
-            MRI / Ischemia / CAA
+            Biomarkers of non-AD co-pathology
+        </p>
+    </div>
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-300">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            V (vascular brain injury)
+        </p>
+    </div>
+        <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-200">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            Infarction on MRI or WMH consistent with ischemia
         </p>
     </div>
 
@@ -1349,12 +1464,14 @@
 <!-- SECTION 6. ?Syn-SAA -->
 
 <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
-    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-300">
-        <h3 class="ml-2 mt-2 font-semibold text-sm text-gray-700 uppercase">
-            Section 6
-        </h3>
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-300">
         <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
-            ?Syn-SAA
+            S (?-synuclein)
+        </p>
+    </div>
+        <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-200">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            ?Syn-SAA*
         </p>
     </div>
 
@@ -1455,14 +1572,6 @@
 <!-- SECTION 7. AA Biological Biomarker Criteria -->
 
 <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
-    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-300">
-        <h3 class="ml-2 mt-2 font-semibold text-sm text-gray-700 uppercase">
-            Section 7
-        </h3>
-        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
-            AA Biological Biomarker Criteria
-        </p>
-    </div>
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
         <label asp-for="D1c.AACRITMET">
@@ -1493,14 +1602,6 @@
 <!-- SECTION 8. Core 1 Biomarker Selection -->
 
 <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
-    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-300">
-        <h3 class="ml-2 mt-2 font-semibold text-sm text-gray-700 uppercase">
-            Section 8
-        </h3>
-        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
-            Core 1 Biomarker Selection
-        </p>
-    </div>
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
         <label asp-for="D1c.CR1APET">
@@ -1512,7 +1613,7 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.CR1APET"></p>
 
-            <input asp-for="D1c.CR1APET" type="checkbox" />
+            @Html.CheckBox("D1c.CR1APET", Model.D1c.CR1APET)
 
             <span class="mt-2 text-sm text-red-600"
                   asp-validation-for="D1c.CR1APET"></span>
@@ -1532,7 +1633,7 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.CR1PTAU217"></p>
 
-            <input asp-for="D1c.CR1PTAU217" type="checkbox" />
+            @Html.CheckBox("D1c.CR1PTAU217", Model.D1c.CR1PTAU217)
 
             <span class="mt-2 text-sm text-red-600"
                   asp-validation-for="D1c.CR1PTAU217"></span>
@@ -1552,7 +1653,7 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.CR1PCPT217"></p>
 
-            <input asp-for="D1c.CR1PCPT217" type="checkbox" />
+            @Html.CheckBox("D1c.CR1PCPT217", Model.D1c.CR1PCPT217)
 
             <span class="mt-2 text-sm text-red-600"
                   asp-validation-for="D1c.CR1PCPT217"></span>
@@ -1572,7 +1673,7 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.CR1PT181AB"></p>
 
-            <input asp-for="D1c.CR1PT181AB" type="checkbox" />
+            @Html.CheckBox("D1c.CR1PT181AB", Model.D1c.CR1PT181AB)
 
             <span class="mt-2 text-sm text-red-600"
                   asp-validation-for="D1c.CR1PT181AB"></span>
@@ -1592,7 +1693,7 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.CR1TTABETA"></p>
 
-            <input asp-for="D1c.CR1TTABETA" type="checkbox" />
+            @Html.CheckBox("D1c.CR1TTABETA", Model.D1c.CR1TTABETA)
 
             <span class="mt-2 text-sm text-red-600"
                   asp-validation-for="D1c.CR1TTABETA"></span>
@@ -1612,7 +1713,7 @@
             <p class="text-sm text-gray-500"
                asp-description-for="@Model.D1c.C1AB42AB40"></p>
 
-            <input asp-for="D1c.C1AB42AB40" type="checkbox" />
+            @Html.CheckBox("D1c.C1AB42AB40", Model.D1c.C1AB42AB40)
 
             <span class="mt-2 text-sm text-red-600"
                   asp-validation-for="D1c.C1AB42AB40"></span>
@@ -1622,27 +1723,33 @@
         </div>
     </div>
 
-    <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
-        <label asp-for="D1c.CR1OTH">
-            <span class="subcounter"></span>
-            @Html.DisplayNameFor(m => m.D1c.CR1OTH)
-        </label>
+<div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
+    <label asp-for="D1c.CR1OTH">
+        <span class="subcounter"></span>
+        @Html.DisplayNameFor(m => m.D1c.CR1OTH)
+    </label>
 
-        <div class="mt-4 sm:col-span-2 sm:mt-0">
-            <p class="text-sm text-gray-500"
-               asp-description-for="@Model.D1c.CR1OTH"></p>
+    <div class="mt-4 sm:col-span-2 sm:mt-0">
+        <p class="text-sm text-gray-500"
+           asp-description-for="@Model.D1c.CR1OTH"></p>
 
-            <input asp-for="D1c.CR1OTH"
-                   type="checkbox"
-                   ui-behaviors="Model.Cr1othUIBehavior" />
+        @Html.CheckBox(
+            "D1c.CR1OTH",
+            Model.D1c.CR1OTH,
+            new {
+                data_affects = "true",
+                data_affects_toggle_targets = "[ \"D1c.CR1OTHX\"]"
+            }
+        )
 
-            <span class="mt-2 text-sm text-red-600"
-                  asp-validation-for="D1c.CR1OTH"></span>
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.CR1OTH"></span>
 
-            <submission-error location="CR1OTH"
-                              errors="Model.BaseForm.UnresolvedErrors" />
-        </div>
+        <submission-error location="CR1OTH"
+                          errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
+
 
     <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6 subsubcounterreset">
         <label asp-for="D1c.CR1OTHX">
@@ -1666,6 +1773,19 @@
 </div>
 
 <!-- 9. Biological Stage -->
+
+<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6">
+    <a name="section-2"></a>
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-300">
+        <h3 class="ml-2 mt-2 font-semibold text-sm text-gray-700 uppercase">Section 1</h3>
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+             Biological staging for individuals on the Alzheimer’s disease continuum
+        </p>
+    </div>
+    <p class="mt-2 text-sm text-gray-900">
+        Use the information above to select the biological stage of the participant:
+    </p>
+</div>
 
 <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
     <label asp-for="D1c.BIOSTAGE">
@@ -1691,7 +1811,47 @@
 </div>
 
 <!-- 10. Clinical AD Stage -->
-
+<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6">
+    <a name="section-2"></a>
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-300">
+        <h3 class="ml-2 mt-2 font-semibold text-sm text-gray-700 uppercase">Section 1</h3>
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+             Biological staging for individuals on the Alzheimer’s disease continuum
+        </p>
+    </div>
+    <p class="mt-2 text-sm text-gray-900">
+        Stage 0 Asymptomatic, deterministic gene<br />
+        • No evidence of clinical change. Biomarkers in normal range.<br />
+        * Participants with Down Syndrome may not be fully independent even in stage 0 because of underlying intellectual 
+        disability. In these participants, decline in functional independence from baseline may be a more appropriate indicator 
+        of stage.<br />
+        Stage 1 Asymptomatic, biomarker evidence only
+        • Performance within expected range on objective cognitive tests<br />
+        • No evidence of recent cognitive decline or new symptoms.<br />
+        Stage 2 Transitional decline: Mild detectable change, but minimal impact on daily function
+        • Normal performance within expected range on objective cognitive tests.<br />
+        • Decline from previous level of cognitive or neurobehavioral function that represents a change from individual baseline <br />
+        within the past 1 to 3 years, and has been persistent for at least 6 months.<br />
+        • May be documented by evidence of subtle decline on longitudinal cognitive testing, which may involve memory or other 
+        cognitive domains but performance still within normal range.<br />
+        • May be documented through subjective report of cognitive decline (SCD).<br />
+        • May be documented with recent-onset change in mood, anxiety, motivation not explained by life events.<br />
+        • Remains fully independent with no or minimal functional impact on activities of daily living (ADLs).<br />
+        Stage 3 Cognitive impairment with early functional impact<br />
+        • Performance in the impaired/abnormal range on objectives cognitive tests.<br />
+        • Evidence of decline from baseline, documented by the individual’s report or by an observer’s (e.g., study partner) report 
+        or by change on longitudinal cognitive testing or neurobehavioral assessments.<br />
+        • Performs daily life activities independently but cognitive difficulty may result in detectable functional impact on complex 
+        ADLs (i.e., may take more time or be less efficient but still can complete — either self-reported or corraborated by an 
+        observer).<br />
+        Stage 4 Dementia with mild functional impairment<br />
+        • Progressive cognitive and mild functional impairment on instrumental ADLs, with independence in basic ADLs.<br />
+        Stage 5 Dementia with moderate functional impairment<br />
+        • Progressive cognitive and moderate functional impairment on basic ADLs requiring assistance.<br />
+        Stage 6 Dementia with severe functional impairment<br />
+        • Progressive cognitive and functional impairment, and complete dependence for basic ADLs.<br />
+    </p>
+</div>
 <div class="sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6">
     <label asp-for="D1c.CLINSTAGE">
         <span class="counter"></span>
@@ -1713,4 +1873,5 @@
         <submission-error location="CLINSTAGE"
                           errors="Model.BaseForm.UnresolvedErrors" />
     </div>
+</div>
 </div>

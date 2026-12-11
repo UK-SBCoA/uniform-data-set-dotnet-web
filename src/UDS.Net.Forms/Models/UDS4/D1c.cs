@@ -139,10 +139,10 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? APETRS { get; set; }
 
         [Display(Name = "How were amyloid PET results obtained - Visual Read")]
-        public int? APETVIS { get; set; }
+        public bool? APETVIS { get; set; }
 
         [Display(Name = "How were amyloid PET results obtained - Quantitative")]
-        public int? APETQUANT { get; set; }
+        public bool? APETQUANT { get; set; }
 
         [RequiredIf(nameof(DXAPET), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "Where were amyloid PET results obtained?")]
@@ -164,10 +164,10 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? TPETMTLRS { get; set; }
 
         [Display(Name = "How were tau PET MTL results obtained - Visual Read")]
-        public int? TPETMTLVIS { get; set; }
+        public bool? TPETMTLVIS { get; set; }
 
         [Display(Name = "How were tau PET MTL results obtained - Quantitative")]
-        public int? TPETMTLQNT { get; set; }
+        public bool? TPETMTLQNT { get; set; }
 
         [RequiredIf(nameof(DXTAUPET), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "Where were tau PET MTL results obtained?")]
@@ -178,10 +178,10 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? TPETNEORS { get; set; }
 
         [Display(Name = "How were tau PET neocortical results obtained - Visual Read")]
-        public int? TPETNEOVIS { get; set; }
+        public bool? TPETNEOVIS { get; set; }
 
         [Display(Name = "How were tau PET neocortical results obtained - Quantitative")]
-        public int? TPETNEOQNT { get; set; }
+        public bool? TPETNEOQNT { get; set; }
 
         [RequiredIf(nameof(DXTAUPET), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "Where were tau PET neocortical results obtained?")]
@@ -268,25 +268,25 @@ namespace UDS.Net.Forms.Models.UDS4
         // 8. Core 1 Biomarker Selection
 
         [Display(Name = "Which Core 1 biomarker was used to make this determination - Amyloid PET")]
-        public int? CR1APET { get; set; }
+        public bool? CR1APET { get; set; }
 
         [Display(Name = "Which Core 1 biomarker was used to make this determination - p-tau217")]
-        public int? CR1PTAU217 { get; set; }
+        public bool? CR1PTAU217 { get; set; }
 
         [Display(Name = "Which Core 1 biomarker was used to make this determination - %p-tau217")]
-        public int? CR1PCPT217 { get; set; }
+        public bool? CR1PCPT217 { get; set; }
 
         [Display(Name = "Which Core 1 biomarker was used to make this determination - p-tau181/Aβ42")]
-        public int? CR1PT181AB { get; set; }
+        public bool? CR1PT181AB { get; set; }
 
         [Display(Name = "Which Core 1 biomarker was used to make this determination - t-tau/Aβ42")]
-        public int? CR1TTABETA { get; set; }
+        public bool? CR1TTABETA { get; set; }
 
         [Display(Name = "Which Core 1 biomarker was used to make this determination - Aβ42/40")]
-        public int? C1AB42AB40 { get; set; }
+        public bool? C1AB42AB40 { get; set; }
 
         [Display(Name = "Which Core 1 biomarker was used to make this determination - Other")]
-        public int? CR1OTH { get; set; }
+        public bool? CR1OTH { get; set; }
 
         [RequiredIf(nameof(CR1OTH), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "Other Core 1 biomarker was used to make this determination - Specify")]
