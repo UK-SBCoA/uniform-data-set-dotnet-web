@@ -113,14 +113,6 @@ namespace UDS.Net.Forms.Pages.UDS4
         /****************** Question 1a ******************/
         public Dictionary<string, UIBehavior> DXPTau217UIBehavior = new Dictionary<string, UIBehavior>
         {
-            { "0", new UIBehavior {
-                PropertyAttributes = new List<UIPropertyAttributes>
-                {
-                    new UIDisableAttribute("D1c.PTAU217RS"),
-                    new UIDisableAttribute("D1c.PT217ANLYS"),
-                    new UIDisableAttribute("D1c.PT217INT"),
-                }
-            } },
             { "1", new UIBehavior {
                 PropertyAttributes = new List<UIPropertyAttributes>
                 {
