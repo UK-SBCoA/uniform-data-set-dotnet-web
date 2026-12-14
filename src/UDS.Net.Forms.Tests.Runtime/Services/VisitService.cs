@@ -582,6 +582,11 @@ namespace UDS.Net.Forms.Tests.Runtime.Services
             //DEVNOTE: visit constructor used needs an enum.packetKind, creating a variable to use for constuctor temporarily
             return new Visit(packet.Id, packet.VISITNUM, packet.ParticipationId, packet.FORMVER, packetKind, packet.VISIT_DATE, packet.INITIALS, PacketStatus.Pending, packet.CreatedAt, packet.CreatedBy, packet.ModifiedBy, packet.DeletedBy, packet.IsDeleted, forms);
         }
+        public async Task<Dictionary<string, string?>> GetFormVariableValues(string username, int visitId, string[] formKinds, string[] variableNames)
+        {
+            throw new NotImplementedException();
+        }
+
     }
 }
 
