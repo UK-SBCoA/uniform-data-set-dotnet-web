@@ -248,14 +248,29 @@ namespace UDS.Net.Web.MVC.Services
             return dto.ToDomain(username);
         }
 
-        public async Task<Dictionary<string, string>> GetFormVariableValues(string username, int visitId, string[] formKind, string[] variableName)
+        public async Task<Dictionary<string, string?>> GetFormVariableValues(string username, int visitId, string[] formKinds, string[] variableNames)
         {
-            var visit = await GetByIdWithForms(username, visitId, formKind);
+            var visit = await GetByIdWithForms(username, visitId, formKinds);
 
+            var formValues = new Dictionary<string, string?>();
 
-            throw new NotImplementedException();
+            foreach (var form in visit.Forms)
+            {
+                if (!formKinds.Contains(form.Kind))
+                    continue;
+
+                foreach (var variable in variableNames)
+                {
+                    var property = form.Fields.GetType().GetProperty(variable);
+
+                    if (property == null)
+                        continue;
+
+                    formValues[$"{form.Kind}.{variable}"] = property.GetValue(form.Fields)?.ToString();
+                }
+            }
+            return formValues;
         }
-
     }
 }
 
