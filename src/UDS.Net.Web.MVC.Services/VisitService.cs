@@ -248,11 +248,11 @@ namespace UDS.Net.Web.MVC.Services
             return dto.ToDomain(username);
         }
 
-        public async Task<Dictionary<string, string?>> GetFormVariableValues(string username, int visitId, string[] formKinds, string[] variableNames)
+        public async Task<Dictionary<string, object?>> GetFormVariableValues(string username, int visitId, string[] formKinds, string[] variableNames)
         {
             var visit = await GetByIdWithForms(username, visitId, formKinds);
 
-            var formValues = new Dictionary<string, string?>();
+            var formValues = new Dictionary<string, object?>();
 
             foreach (var form in visit.Forms)
             {
@@ -266,7 +266,7 @@ namespace UDS.Net.Web.MVC.Services
                     if (property == null)
                         continue;
 
-                    formValues[$"{form.Kind}.{variable}"] = property.GetValue(form.Fields)?.ToString();
+                    formValues[$"{form.Kind}.{variable}"] = property.GetValue(form.Fields);
                 }
             }
             return formValues;
