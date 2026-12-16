@@ -26,8 +26,17 @@ public class HomeController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> Index(string legacyId, int? existingVisitId = null, string packetKind = null)
+    public async Task<IActionResult> Index(string legacyId, int? existingVisitId = null, string packetKind = null, string status = null)
     {
+        var packetStatus = Net.Services.Enums.PacketStatus.Pending;
+
+        if (!string.IsNullOrEmpty(status) &&
+            Enum.TryParse<Net.Services.Enums.PacketStatus>(
+                status, true, out var parsedStatus))
+        {
+            packetStatus = parsedStatus;
+        }
+
         var participation = await _participationService.GetByLegacyId("username", legacyId);
 
         if (existingVisitId.HasValue)
