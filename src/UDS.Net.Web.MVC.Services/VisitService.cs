@@ -208,9 +208,9 @@ namespace UDS.Net.Web.MVC.Services
                 throw new NotImplementedException("The developer must update with functionality to support pre-UDS version 4.");
         }
 
-        public async Task<string> GetNextFormKind(string username, int visitId, string currentFormKind)
+        public async Task<string> GetNextFormKind(string username, int id, string currentFormKind)
         {
-            var ordering = await GetFormOrder(username, visitId);
+            var ordering = await GetFormOrder(username, id);
 
             string nextFormId = "";
 
@@ -231,10 +231,10 @@ namespace UDS.Net.Web.MVC.Services
             return nextFormId;
         }
 
-        public async Task<List<string>> GetFormOrder(string username, int visitId)
+        public async Task<List<string>> GetFormOrder(string username, int id)
         {
             // In this implementation we are sorting by kind alphabetically, but other organizations may want the flexibilty to order forms by another parameter.
-            var visit = await GetById(username, visitId);
+            var visit = await GetById(username, id);
             return visit.Forms.OrderBy(f => f.Kind).Select(f => f.Kind).ToList();
         }
 
@@ -248,9 +248,9 @@ namespace UDS.Net.Web.MVC.Services
             return dto.ToDomain(username);
         }
 
-        public async Task<Dictionary<string, object?>> GetFormVariableValues(string username, int visitId, string[] formKinds, string[] variableNames)
+        public async Task<Dictionary<string, object?>> GetFormVariableValues(string username, int id, string[] formKinds, string[] variableNames)
         {
-            var visit = await GetByIdWithForms(username, visitId, formKinds);
+            var visit = await GetByIdWithForms(username, id, formKinds);
 
             var formValues = new Dictionary<string, object?>();
 
