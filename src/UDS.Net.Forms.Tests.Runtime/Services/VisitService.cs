@@ -30,7 +30,7 @@ namespace UDS.Net.Forms.Tests.Runtime.Services
                 PACKET = entity.PACKET.ToString(),
                 VISIT_DATE = entity.VISIT_DATE,
                 INITIALS = entity.INITIALS,
-                Status = API.Entities.PacketStatus.Pending,
+                Status = (API.Entities.PacketStatus)entity.Status,
                 CreatedAt = entity.CreatedAt,
                 CreatedBy = entity.CreatedBy
             };
