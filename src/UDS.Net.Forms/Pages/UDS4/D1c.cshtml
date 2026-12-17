@@ -11,7 +11,6 @@
 
 <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6">
 
-    <!-- SECTION HEADER -->
     <a name="section-1"></a>
     <div class="bg-indigo-300 px-3 py-2">
         <h3 class="font-semibold text-sm text-gray-700 uppercase">
@@ -42,7 +41,6 @@
         </li>
     </ol>
 
-    <!-- BIOMARKER CATEGORY -->
     <div class="bg-indigo-200 px-3 py-2">
         <p class="font-semibold leading-6 text-indigo-900">
             Core Biomarkers
@@ -67,14 +65,12 @@
         </p>
     </div>
 
-    <!-- PLASMA -->
     <div class="bg-gray-100 px-3 py-2">
         <p class="font-semibold leading-6 text-indigo-900">
             Plasma
         </p>
     </div>
 
-    <!-- PLASMA QUESTIONS -->
     <div class="overflow-x-auto">
         <table class="min-w-full table-auto divide-y divide-gray-300">
             <tbody class="subcounterreset divide-y divide-gray-200">
@@ -1060,7 +1056,8 @@
 
                         <!-- Visual Read -->
                         <div class="flex items-center gap-2">
-                            @Html.CheckBox("D1c.APETVIS", Model.D1c.APETVIS)
+                            @Html.CheckBox("D1c.APETVIS", Model.D1c.APETVIS,
+                                new { @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" })
 
                             <label asp-for="D1c.APETVIS">
                                 Visual Read
@@ -1076,7 +1073,8 @@
 
                         <!-- Quantitative -->
                         <div class="mt-3 flex items-center gap-2">
-                            @Html.CheckBox("D1c.APETQUANT", Model.D1c.APETQUANT)
+                            @Html.CheckBox("D1c.APETQUANT", Model.D1c.APETQUANT,
+                                new { @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" })
 
                             <label asp-for="D1c.APETQUANT">
                                 Quantitative
@@ -1091,7 +1089,6 @@
 
                     </td>
                 </tr>
-
 
                 <!-- 3c. Analysis Location -->
                 <tr>
@@ -1248,56 +1245,56 @@
 
 
                 <!-- 4b. Tau PET MTL Methods -->
-                <tr>
-                    <td class="py-4 pl-5 pr-4">
-                        <span class="subcounter"></span>
+                    <tr>
+                        <td class="py-4 pl-5 pr-4">
+                            <span class="subcounter"></span>
 
-                        <span class="font-medium">
-                            How were tau PET MTL results obtained?
-                        </span>
+                            <span class="font-medium">
+                                How were tau PET MTL results obtained?
+                            </span>
 
-                        <p class="text-sm text-gray-500">
-                            Select all that apply.
-                        </p>
-                    </td>
+                            <p class="text-sm text-gray-500">
+                                Select all that apply.
+                            </p>
+                        </td>
 
-                    <td class="px-3 py-4">
+                        <td class="px-3 py-4">
 
-                        <!-- Visual Read -->
-                        <div class="flex items-center gap-2">
-                            @Html.CheckBox("D1c.TPETMTLVIS", Model.D1c.TPETMTLVIS)
+                            <!-- Visual Read -->
+                            <div class="flex items-center gap-2">
+                                @Html.CheckBox("D1c.TPETMTLVIS", Model.D1c.TPETMTLVIS,
+                                    new { @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" })
 
-                            <label asp-for="D1c.TPETMTLVIS">
-                                Visual Read
-                            </label>
-                        </div>
+                                <label asp-for="D1c.TPETMTLVIS">
+                                    Visual Read
+                                </label>
+                            </div>
 
-                        <span class="mt-1 text-sm text-red-600"
-                              asp-validation-for="D1c.TPETMTLVIS"></span>
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.TPETMTLVIS"></span>
 
-                        <submission-error location="TPETMTLVIS"
-                                          errors="Model.BaseForm.UnresolvedErrors" />
-
-
-                        <!-- Quantitative -->
-                        <div class="mt-3 flex items-center gap-2">
-                            @Html.CheckBox("D1c.TPETMTLQNT", Model.D1c.TPETMTLQNT)
-
-                            <label asp-for="D1c.TPETMTLQNT">
-                                Quantitative
-                            </label>
-                        </div>
-
-                        <span class="mt-1 text-sm text-red-600"
-                              asp-validation-for="D1c.TPETMTLQNT"></span>
-
-                        <submission-error location="TPETMTLQNT"
-                                          errors="Model.BaseForm.UnresolvedErrors" />
-
-                    </td>
-                </tr>
+                            <submission-error location="TPETMTLVIS"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
 
 
+                            <!-- Quantitative -->
+                            <div class="mt-3 flex items-center gap-2">
+                                @Html.CheckBox("D1c.TPETMTLQNT", Model.D1c.TPETMTLQNT,
+                                    new { @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" })
+
+                                <label asp-for="D1c.TPETMTLQNT">
+                                    Quantitative
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.TPETMTLQNT"></span>
+
+                            <submission-error location="TPETMTLQNT"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+
+                        </td>
+                    </tr>
                 
                 <!-- 4c. Tau PET MTL Analysis Location -->
                 <tr>
@@ -1383,7 +1380,8 @@
 
                         <!-- Visual Read -->
                         <div class="flex items-center gap-2">
-                            @Html.CheckBox("D1c.TPETNEOVIS", Model.D1c.TPETNEOVIS)
+                            @Html.CheckBox("D1c.TPETNEOVIS", Model.D1c.TPETNEOVIS,
+                                new { @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" })
 
                             <label asp-for="D1c.TPETNEOVIS">
                                 Visual Read
@@ -1399,7 +1397,8 @@
 
                         <!-- Quantitative -->
                         <div class="mt-3 flex items-center gap-2">
-                            @Html.CheckBox("D1c.TPETNEOQNT", Model.D1c.TPETNEOQNT)
+                            @Html.CheckBox("D1c.TPETNEOQNT", Model.D1c.TPETNEOQNT,
+                                new { @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:disabled:shadow-none" })
 
                             <label asp-for="D1c.TPETNEOQNT">
                                 Quantitative
@@ -1414,7 +1413,6 @@
 
                     </td>
                 </tr>
-
 
                 <!-- 4f. Tau PET Neocortical Analysis Location -->
                 <tr>
@@ -1560,6 +1558,7 @@
                                 @Html.CheckBox(
                                     "D1c.IMGRSINF",
                                     new {
+                                        @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none",
                                         data_affects = "true",
                                         data_affects_toggle_targets = "[ \"D1c.IMGRSINFLC\",\"D1c.IMGRSINFCT\"]"
                                     })
@@ -1581,7 +1580,10 @@
                                 <!-- Lacunar -->
                                 <div>
                                     <div class="flex items-center gap-2">
-                                        @Html.CheckBox("D1c.IMGRSINFLC")
+                                        @Html.CheckBox("D1c.IMGRSINFLC",
+                                            new {
+                                                @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none"
+                                            })
 
                                         <label asp-for="D1c.IMGRSINFLC">
                                             Lacunar
@@ -1598,7 +1600,10 @@
                                 <!-- Cortical -->
                                 <div>
                                     <div class="flex items-center gap-2">
-                                        @Html.CheckBox("D1c.IMGRSINFCT")
+                                        @Html.CheckBox("D1c.IMGRSINFCT",
+                                            new {
+                                                @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none"
+                                            })
 
                                         <label asp-for="D1c.IMGRSINFCT">
                                             Cortical
@@ -1618,7 +1623,10 @@
                         <!-- Microbleeds -->
                         <div class="mt-4">
                             <div class="flex items-center gap-2">
-                                @Html.CheckBox("D1c.IMGRSMICR")
+                                @Html.CheckBox("D1c.IMGRSMICR",
+                                    new {
+                                        @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none"
+                                    })
 
                                 <label asp-for="D1c.IMGRSMICR">
                                     Microbleeds
@@ -1635,7 +1643,10 @@
                         <!-- WMH -->
                         <div class="mt-3">
                             <div class="flex items-center gap-2">
-                                @Html.CheckBox("D1c.IMGRSWMH")
+                                @Html.CheckBox("D1c.IMGRSWMH",
+                                    new {
+                                        @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none"
+                                    })
 
                                 <label asp-for="D1c.IMGRSWMH">
                                     WMH
@@ -1652,7 +1663,10 @@
                         <!-- Superficial Siderosis -->
                         <div class="mt-3">
                             <div class="flex items-center gap-2">
-                                @Html.CheckBox("D1c.IMGRSSPSID")
+                                @Html.CheckBox("D1c.IMGRSSPSID",
+                                    new {
+                                        @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none"
+                                    })
 
                                 <label asp-for="D1c.IMGRSSPSID">
                                     Superficial siderosis
@@ -1673,6 +1687,7 @@
                                 @Html.CheckBox(
                                     "D1c.IMGRSOTH",
                                     new {
+                                        @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none",
                                         data_affects = "true",
                                         data_affects_toggle_targets = "[ \"D1c.IMGRSOTHX\"]"
                                     })
