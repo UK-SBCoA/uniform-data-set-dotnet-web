@@ -8,14 +8,14 @@ namespace UDS.Net.Services.DomainModels.Forms
     {
         // 1. Plasma Biomarkers
         public int? DXPLSMABIO { get; set; }
-        public int? DXPTAU217 { get; set; }
+        public bool? DXPTAU217 { get; set; }
         public int? PTAU217RS { get; set; }
         public int? PT217ANLYS { get; set; }
         public int? PT217INT { get; set; }
-        public int? DXPCPT217 { get; set; }
+        public bool? DXPCPT217 { get; set; }
         public int? PCPT217RS { get; set; }
         public int? PCPT217INT { get; set; }
-        public int? DXOTHPLSMA { get; set; }
+        public bool? DXOTHPLSMA { get; set; }
         public string? DXOTHPLSMX { get; set; }
         public int? OTHPLSMARS { get; set; }
         public int? OPLSMANLYS { get; set; }
@@ -23,18 +23,18 @@ namespace UDS.Net.Services.DomainModels.Forms
 
         // 2. CSF Biomarkers
         public int? DXCSFBIO { get; set; }
-        public int? DXPT181AB { get; set; }
+        public bool? DXPT181AB { get; set; }
         public int? PT181ABRS { get; set; }
         public int? PT181ABAYS { get; set; }
         public int? PT181ABINT { get; set; }
-        public int? DXTTABETA { get; set; }
+        public bool? DXTTABETA { get; set; }
         public int? TTABETARS { get; set; }
         public int? TTABETAINT { get; set; }
-        public int? DXAB42AB40 { get; set; }
+        public bool? DXAB42AB40 { get; set; }
         public int? AB42AB40RS { get; set; }
         public int? AB42AB40AY { get; set; }
         public int? AB42AB40IT { get; set; }
-        public int? DXOTHCSF { get; set; }
+        public bool? DXOTHCSF { get; set; }
         public string? DXOTHCSFX { get; set; }
         public int? OTHCSFRS { get; set; }
         public int? OCSFANLYS { get; set; }
@@ -62,13 +62,13 @@ namespace UDS.Net.Services.DomainModels.Forms
 
         // 5. MRI / Ischemia / CAA
         public int? INFORISCH { get; set; }
-        public int? IMGRSINF { get; set; }
-        public int? IMGRSINFLC { get; set; }
-        public int? IMGRSINFCT { get; set; }
-        public int? IMGRSMICR { get; set; }
-        public int? IMGRSWMH { get; set; }
-        public int? IMGRSSPSID { get; set; }
-        public int? IMGRSOTH { get; set; }
+        public bool? IMGRSINF { get; set; }
+        public bool? IMGRSINFLC { get; set; }
+        public bool? IMGRSINFCT { get; set; }
+        public bool? IMGRSMICR { get; set; }
+        public bool? IMGRSWMH { get; set; }
+        public bool? IMGRSSPSID { get; set; }
+        public bool? IMGRSOTH { get; set; }
         public string? IMGRSOTHX { get; set; }
         public int? IMGRSINT { get; set; }
 
@@ -104,7 +104,7 @@ namespace UDS.Net.Services.DomainModels.Forms
         {
             get
             {
-                return new List<FormMode>() { FormMode.InPerson, FormMode.Remote };
+                return new List<FormMode>() { FormMode.InPerson, FormMode.NotCompleted };
             }
         }
 
@@ -112,7 +112,7 @@ namespace UDS.Net.Services.DomainModels.Forms
         {
             get
             {
-                return new List<NotIncludedReasonCode>();
+                return new List<NotIncludedReasonCode>() { NotIncludedReasonCode.Optional };
             }
         }
 
@@ -120,7 +120,7 @@ namespace UDS.Net.Services.DomainModels.Forms
         {
             get
             {
-                return new List<RemoteModality>() { RemoteModality.Telephone, RemoteModality.Video };
+                return new List<RemoteModality>() { };
             }
         }
 
