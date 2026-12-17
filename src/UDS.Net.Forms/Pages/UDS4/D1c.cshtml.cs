@@ -356,7 +356,7 @@ namespace UDS.Net.Forms.Pages.UDS4
                     new UIDisableAttribute("D1c.TPETMTLQNT"),
                     new UIDisableAttribute("D1c.TPETMTLAYS"),
                     new UIDisableAttribute("D1c.TPETNEORS"),
-                    new UIDisableAttribute("D1c.TPETNEOVIS"),       
+                    new UIDisableAttribute("D1c.TPETNEOVIS"),
                     new UIDisableAttribute("D1c.TPETNEOQNT"),
                     new UIDisableAttribute("D1c.TPETNEOAYS"),
                     new UIDisableAttribute("D1c.DXTAUPTINT"),
