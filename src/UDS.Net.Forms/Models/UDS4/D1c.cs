@@ -8,13 +8,13 @@ namespace UDS.Net.Forms.Models.UDS4
     public class D1c : FormModel
     {
         // 1. Plasma Biomarkers
+        [Display(Name = "Were plasma biomarkers used in the etiologic diagnosis?")]
 
         [RequiredOnFinalized]
-        [Display(Name = "Were plasma biomarkers used in the etiologic diagnosis?")]
         public int? DXPLSMABIO { get; set; }
 
         [Display(Name = "p-tau 217 used in diagnosis")]
-        public int? DXPTAU217 { get; set; }
+        public bool? DXPTAU217 { get; set; }
 
         [RequiredIf(nameof(DXPTAU217), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "p-tau 217 result")]
@@ -29,7 +29,7 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? PT217INT { get; set; }
 
         [Display(Name = "%p-tau 217 used in diagnosis")]
-        public int? DXPCPT217 { get; set; }
+        public bool? DXPCPT217 { get; set; }
 
         [RequiredIf(nameof(DXPCPT217), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "%p-tau 217 result")]
@@ -40,7 +40,7 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? PCPT217INT { get; set; }
 
         [Display(Name = "Other plasma biomarker used in the diagnosis")]
-        public int? DXOTHPLSMA { get; set; }
+        public bool? DXOTHPLSMA { get; set; }
 
         [RequiredIf(nameof(DXOTHPLSMA), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "Other plasma biomarker used in the diagnosis - Specify")]
@@ -67,7 +67,7 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? DXCSFBIO { get; set; }
 
         [Display(Name = "p-tau 181/Aβ42 used in diagnosis")]
-        public int? DXPT181AB { get; set; }
+        public bool? DXPT181AB { get; set; }
 
         [RequiredIf(nameof(DXPT181AB), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "p-tau 181/Aβ42 result")]
@@ -82,7 +82,7 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? PT181ABINT { get; set; }
 
         [Display(Name = "t-tau/Aβ42 used in the diagnosis")]
-        public int? DXTTABETA { get; set; }
+        public bool? DXTTABETA { get; set; }
 
         [RequiredIf(nameof(DXTTABETA), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "t-tau/Aβ42 result")]
@@ -93,7 +93,7 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? TTABETAINT { get; set; }
 
         [Display(Name = "Aβ42/40 used in diagnosis")]
-        public int? DXAB42AB40 { get; set; }
+        public bool? DXAB42AB40 { get; set; }
 
         [RequiredIf(nameof(DXAB42AB40), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "Aβ42/40 result")]
@@ -108,7 +108,7 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? AB42AB40IT { get; set; }
 
         [Display(Name = "Other CSF biomarker used in diagnosis")]
-        public int? DXOTHCSF { get; set; }
+        public bool? DXOTHCSF { get; set; }
 
         [RequiredIf(nameof(DXOTHCSF), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "Other CSF biomarker used in diagnosis - Specify")]
@@ -199,25 +199,25 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? INFORISCH { get; set; }
 
         [Display(Name = "Imaging result - Infarction on MRI")]
-        public int? IMGRSINF { get; set; }
+        public bool? IMGRSINF { get; set; }
 
         [Display(Name = "Imaging result - Infarction on MRI - Lacunar")]
-        public int? IMGRSINFLC { get; set; }
+        public bool? IMGRSINFLC { get; set; }
 
         [Display(Name = "Imaging result - Infarction on MRI - Cortical")]
-        public int? IMGRSINFCT { get; set; }
+        public bool? IMGRSINFCT { get; set; }
 
         [Display(Name = "Imaging result - Microbleeds")]
-        public int? IMGRSMICR { get; set; }
+        public bool? IMGRSMICR { get; set; }
 
         [Display(Name = "Imaging result - WMH")]
-        public int? IMGRSWMH { get; set; }
+        public bool? IMGRSWMH { get; set; }
 
         [Display(Name = "Imaging result - Superficial siderosis")]
-        public int? IMGRSSPSID { get; set; }
+        public bool? IMGRSSPSID { get; set; }
 
         [Display(Name = "Imaging result - Other")]
-        public int? IMGRSOTH { get; set; }
+        public bool? IMGRSOTH { get; set; }
 
         [RequiredIf(nameof(IMGRSOTH), "1", ErrorMessage = "Please specify.")]
         [Display(Name = "Other imaging result")]

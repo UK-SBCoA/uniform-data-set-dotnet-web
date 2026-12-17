@@ -15,9 +15,45 @@ namespace UDS.Net.Forms.Pages.UDS4
         {
         }
 
-        public List<RadioListItem> SimpleNoYesListItems { get; set; } = new List<RadioListItem>
+        public List<RadioListItem> DXPLASMBIOListItems { get; set; } = new List<RadioListItem>
         {
-            new RadioListItem("No", "0"),
+            new RadioListItem("No (Skip to question 2)", "0"),
+            new RadioListItem("Yes", "1")
+        };
+
+        public List<RadioListItem> DXCSFBIOListItems { get; set; } = new List<RadioListItem>
+        {
+            new RadioListItem("No (Skip to question 3)", "0"),
+            new RadioListItem("Yes", "1")
+        };
+
+        public List<RadioListItem> DXAPETListItems { get; set; } = new List<RadioListItem>
+        {
+            new RadioListItem("No (Skip to question 4)", "0"),
+            new RadioListItem("Yes", "1")
+        };
+
+        public List<RadioListItem> DXTAUPETListItems { get; set; } = new List<RadioListItem>
+        {
+            new RadioListItem("No (Skip to question 5)", "0"),
+            new RadioListItem("Yes", "1")
+        };
+
+        public List<RadioListItem> INFORISCHListItems { get; set; } = new List<RadioListItem>
+        {
+            new RadioListItem("No (Skip to question 6)", "0"),
+            new RadioListItem("Yes", "1")
+        };
+
+        public List<RadioListItem> DXASYNListItems { get; set; } = new List<RadioListItem>
+        {
+            new RadioListItem("No (Skip to question 7)", "0"),
+            new RadioListItem("Yes", "1")
+        };
+
+        public List<RadioListItem> AACRITMETListItems { get; set; } = new List<RadioListItem>
+        {
+            new RadioListItem("No (End Form Here)", "0"),
             new RadioListItem("Yes", "1")
         };
 
