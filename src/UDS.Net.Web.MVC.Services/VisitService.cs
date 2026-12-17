@@ -250,7 +250,7 @@ namespace UDS.Net.Web.MVC.Services
 
         public async Task<Visit> GetFormVariableValues(string username, int id, string formKind, string secondaryFormKind, string[] variableNames)
         {
-            var visit = await GetByIdWithForms(username,id,new[] { formKind, secondaryFormKind });
+            var visit = await GetByIdWithForms(username, id, new[] { formKind, secondaryFormKind });
 
             var secondaryForm = visit.Forms
                 .FirstOrDefault(f => f.Kind == secondaryFormKind);
