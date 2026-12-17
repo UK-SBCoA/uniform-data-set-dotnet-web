@@ -28,7 +28,7 @@ namespace UDS.Net.Services
         Task<List<Visit>> ListByDateRangeAndStatus(string username, string[] statuses, DateTime? startDate, DateTime? endDate, int pageSize = 10, int pageIndex = 1);
 
         Task<int> CountByDateRangeAndStatus(string username, string[] statuses, DateTime? startDate, DateTime? endDate);
-        Task<Dictionary<string, object?>> GetFormVariableValues(string username, int id, string[] formKinds, string[] variableNames);
+        Task<Visit> GetFormVariableValues(string username, int id, string formKind, string secondaryFormKind, string[] variableNames);
 
         /// <summary>
         /// Only updates the status on the visit

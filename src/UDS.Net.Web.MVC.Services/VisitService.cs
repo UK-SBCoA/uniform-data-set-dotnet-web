@@ -248,28 +248,41 @@ namespace UDS.Net.Web.MVC.Services
             return dto.ToDomain(username);
         }
 
-        public async Task<Dictionary<string, object?>> GetFormVariableValues(string username, int id, string[] formKinds, string[] variableNames)
+        public async Task<Visit> GetFormVariableValues(string username, int id, string formKind, string secondaryFormKind, string[] variableNames)
         {
-            var visit = await GetByIdWithForms(username, id, formKinds);
+            var visit = await GetByIdWithForms(username,id,new[] { formKind, secondaryFormKind });
 
-            var formValues = new Dictionary<string, object?>();
+            var secondaryForm = visit.Forms
+                .FirstOrDefault(f => f.Kind == secondaryFormKind);
 
-            foreach (var form in visit.Forms)
+            if (secondaryForm?.Fields == null)
+                return visit;
+
+            var fields = secondaryForm.Fields;
+            var fieldsType = fields.GetType();
+
+            // Create a new instance of the same concrete fields type.
+            var newFields = Activator.CreateInstance(fieldsType);
+
+            if (newFields == null)
+                return visit;
+
+            foreach (var variableName in variableNames)
             {
-                if (!formKinds.Contains(form.Kind))
+                var property = fieldsType.GetProperty(variableName);
+
+                if (property == null)
                     continue;
 
-                foreach (var variable in variableNames)
-                {
-                    var property = form.Fields.GetType().GetProperty(variable);
+                var value = property.GetValue(fields);
 
-                    if (property == null)
-                        continue;
-
-                    formValues[$"{form.Kind}.{variable}"] = property.GetValue(form.Fields);
-                }
+                property.SetValue(newFields, value);
             }
-            return formValues;
+
+            // Replace the original fields with the filtered fields.
+            secondaryForm.Fields = (IFormFields)newFields;
+
+            return visit;
         }
     }
 }
