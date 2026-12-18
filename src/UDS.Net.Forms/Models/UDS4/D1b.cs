@@ -662,7 +662,7 @@ namespace UDS.Net.Forms.Models.UDS4
 
         // TODO Validate etiological table based on D1a.NORMCOG value
         public bool? EtiologicalValidation
-         {
+        {
             get
             {
                 if (NormalCognition != null)
