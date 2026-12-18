@@ -805,6 +805,8 @@ namespace UDS.Net.Forms.Pages.UDS4
 
             return await base.OnPostAsync(id, goNext); // checks for validation, etc.
         }
+
+        // TODO Validate etiological table based on D1a.NORMCOG value
         private void ValidateEtiologic(bool? normalCognition)
         {
             if (normalCognition == false)
