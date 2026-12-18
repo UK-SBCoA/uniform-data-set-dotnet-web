@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using UDS.Net.Forms.Extensions;
 using UDS.Net.Forms.Models.PageModels;
 using UDS.Net.Forms.Models.UDS4;
 using UDS.Net.Forms.TagHelpers;
 using UDS.Net.Services;
+using UDS.Net.Services.DomainModels.Forms;
 
 namespace UDS.Net.Forms.Pages.UDS4
 {
@@ -775,13 +777,18 @@ namespace UDS.Net.Forms.Pages.UDS4
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
-            await base.OnGetAsync(id);
+            await base.OnGetAsync(id, null, "D1a",["NORMCOG"]);
 
             if (BaseForm != null)
             {
                 D1b = (D1b)BaseForm; // class library should always handle new instances
             }
+            var secondaryD1aForm = Visit.Forms.Where(f => f.Kind == "D1a").FirstOrDefault();
+            var d1aEntity = secondaryD1aForm?.ToEntity();
+            var d1aFields = d1aEntity?.Fields as D1aFormFields;
+            var normcogValue = d1aFields?.NORMCOG ?? null;
 
+            D1b.NormalCognition = normcogValue == 1 ? true : false;
             return Page();
         }
 
@@ -792,7 +799,16 @@ namespace UDS.Net.Forms.Pages.UDS4
 
             Visit.Forms.Add(D1b); // visit needs updated form as well
 
+            ValidateEtiologic(D1b.NormalCognition);
+
             return await base.OnPostAsync(id, goNext); // checks for validation, etc.
+        }
+        private void ValidateEtiologic(bool? normalCognition)
+        {
+            if(normalCognition == false)
+            {
+
+            }
         }
     }
 }
