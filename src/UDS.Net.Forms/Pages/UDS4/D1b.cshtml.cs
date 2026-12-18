@@ -788,7 +788,9 @@ namespace UDS.Net.Forms.Pages.UDS4
             var d1aFields = d1aEntity?.Fields as D1aFormFields;
             var normcogValue = d1aFields?.NORMCOG ?? null;
 
-            D1b.NormalCognition = normcogValue == 1 ? true : false;
+            if (normcogValue != null)
+                D1b.NormalCognition = normcogValue == 1 ? true : false;
+
             return Page();
         }
 
