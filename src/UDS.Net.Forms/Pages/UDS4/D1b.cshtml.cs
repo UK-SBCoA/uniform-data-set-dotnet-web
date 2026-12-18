@@ -777,7 +777,7 @@ namespace UDS.Net.Forms.Pages.UDS4
 
         public async Task<IActionResult> OnGetAsync(int? id)
         {
-            await base.OnGetAsync(id, null, "D1a",["NORMCOG"]);
+            await base.OnGetAsync(id, null, "D1a", ["NORMCOG"]);
 
             if (BaseForm != null)
             {
@@ -805,7 +805,7 @@ namespace UDS.Net.Forms.Pages.UDS4
         }
         private void ValidateEtiologic(bool? normalCognition)
         {
-            if(normalCognition == false)
+            if (normalCognition == false)
             {
 
             }
