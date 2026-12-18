@@ -287,6 +287,10 @@ namespace UDS.Net.Services.Extensions
             {
                 formFields = new D1bFormFields(dto);
             }
+            else if (dto is D1cDto)
+            {
+                formFields = new D1cFormFields(dto);
+            }
             else
             {
                 if (dto.Kind == "A1")
@@ -325,6 +329,8 @@ namespace UDS.Net.Services.Extensions
                     title = new D1aFormFields().GetDescription();
                 else if (dto.Kind == "D1b")
                     title = new D1bFormFields().GetDescription();
+                else if (dto.Kind == "D1c")
+                    title = new D1cFormFields().GetDescription();
             }
 
             FormStatus formStatus = FormStatus.NotStarted;

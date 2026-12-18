@@ -1,0 +1,2376 @@
+@page "{id:int?}"
+@model UDS.Net.Forms.Pages.UDS4.D1cModel
+@{
+    Layout = "_LayoutForm";
+    string rowCSS = "sm:grid sm:grid-cols-3 sm:items-start sm:gap-4 sm:py-6";
+}
+
+
+
+
+
+<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6">
+
+    <a name="section-1"></a>
+    <div class="bg-indigo-300 px-3 py-2">
+        <h3 class="font-semibold text-sm text-gray-700 uppercase">
+            Section 1
+        </h3>
+        <p class="font-semibold leading-6 text-indigo-900">
+            Categorization of fluid analyte and imaging biomarkers
+        </p>
+    </div>
+
+    <p class="mt-2 text-sm text-gray-900">
+        Biomarkers are categorized in this section based on four criteria:
+    </p>
+
+    <ol class="ml-6 list-decimal space-y-1 text-sm text-gray-900">
+        <li>Identify three broad mechanistic groupings.</li>
+        <li>
+            Subclassify based on the proteinopathy or pathophysiologic
+            pathway that each biomarker measures (e.g., A, T, N, etc.).
+        </li>
+        <li>
+            Within the Core category, distinguish between Core 1 and
+            Core 2 biomarkers.
+        </li>
+        <li>
+            Imaging and fluid analyte biomarkers are listed separately
+            within each category.
+        </li>
+    </ol>
+
+    <div class="bg-indigo-200 px-3 py-2">
+        <p class="font-semibold leading-6 text-indigo-900">
+            Core Biomarkers
+        </p>
+    </div>
+
+    <div class="bg-indigo-100 px-3 py-2">
+        <p class="font-semibold leading-6 text-indigo-900">
+            Core 1
+        </p>
+    </div>
+
+    <div class="bg-gray-300 px-3 py-2">
+        <p class="font-semibold leading-6 text-indigo-900">
+            A (A? proteinopathy) and T1 (phosphorylated and secreted AD tau)
+        </p>
+    </div>
+
+    <div class="bg-gray-200 px-3 py-2">
+        <p class="font-semibold leading-6 text-indigo-900">
+            CSF or plasma analytes
+        </p>
+    </div>
+
+    <div class="bg-gray-100 px-3 py-2">
+        <p class="font-semibold leading-6 text-indigo-900">
+            Plasma
+        </p>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="min-w-full table-auto divide-y divide-gray-300">
+            <tbody class="subcounterreset divide-y divide-gray-200">
+
+                <!-- 1. Plasma biomarkers -->
+                <tr>
+                    <td class="py-4 pr-4">
+                        <label asp-for="D1c.DXPLSMABIO">
+                            <span class="counter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.DXPLSMABIO)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.DXPLSMABIO"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.DXPLSMABIO"></span>
+
+                        <submission-error location="DXPLSMABIO"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.DXPLSMABIO)"
+                            for="@Model.D1c.DXPLSMABIO"
+                            items="Model.DXPLASMBIOListItems"
+                            ui-behaviors="Model.DXPLSMABIOUIBehavior">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+                <!-- 1a. p-tau 217 -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.DXPTAU217">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.DXPTAU217)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.DXPTAU217"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.DXPTAU217"></span>
+
+                        <submission-error location="DXPTAU217"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <div class="flex items-center gap-2">
+                            @Html.CheckBox("D1c.DXPTAU217",
+                                new { @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none", data_affects = "true", data_affects_toggle_targets = "[ \"D1c.PTAU217RS\",\"D1c.PT217ANLYS\",\"D1c.PT217INT\"]" })
+                            <label for="@Html.IdFor(m => m.D1c.DXPTAU217)">
+                                Yes
+                            </label>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- 1a1. p-tau 217 result -->
+                <tr>
+                    <td class="py-4 pl-10 pr-4">
+                        <label asp-for="D1c.PTAU217RS">
+                            <span class="subsubcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.PTAU217RS)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.PTAU217RS"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.PTAU217RS"></span>
+
+                        <submission-error location="PTAU217RS"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.PTAU217RS)"
+                            for="@Model.D1c.PTAU217RS"
+                            items="Model.FindingsListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+                <!-- 1a2. Analysis location -->
+                <tr>
+                    <td class="py-4 pl-10 pr-4">
+                        <label asp-for="D1c.PT217ANLYS">
+                            <span class="subsubcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.PT217ANLYS)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.PT217ANLYS"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.PT217ANLYS"></span>
+
+                        <submission-error location="PT217ANLYS"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.PT217ANLYS)"
+                            for="@Model.D1c.PT217ANLYS"
+                            items="Model.AnalysisLocationListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+                <!-- 1a3. Sample date -->
+                <tr>
+                    <td class="py-4 pl-10 pr-4">
+                        <label asp-for="D1c.PT217INT">
+                            <span class="subsubcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.PT217INT)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.PT217INT"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.PT217INT"></span>
+
+                        <submission-error location="PT217INT"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.PT217INT)"
+                            for="@Model.D1c.PT217INT"
+                            items="Model.DateWithinListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+                
+                <!-- 1b. %p-tau 217 -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.DXPCPT217">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.DXPCPT217)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.DXPCPT217"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.DXPCPT217"></span>
+
+                        <submission-error location="DXPCPT217"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <div class="flex items-center gap-2">
+                            @Html.CheckBox(
+                                "D1c.DXPCPT217",
+                                new {
+                                    @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none",
+                                    data_affects = "true",
+                                    data_affects_toggle_targets = "[ \"D1c.PCPT217RS\",\"D1c.PCPT217INT\"]"
+                                }
+                            )
+
+                            <label for="@Html.IdFor(m => m.D1c.DXPCPT217)">
+                                Yes
+                            </label>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- %p-tau explanatory note -->
+                <tr>
+                    <td colspan="2"
+                        class="py-2 pl-10 text-sm italic text-gray-500">
+                        %p-tau values are not currently analyzed by NCRAD;
+                        they are only available in-house or elsewhere.
+                    </td>
+                </tr>
+
+                <!-- 1b1. %p-tau 217 result -->
+                <tr>
+                    <td class="py-4 pl-10 pr-4">
+                        <label asp-for="D1c.PCPT217RS">
+                            <span class="subsubcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.PCPT217RS)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.PCPT217RS"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.PCPT217RS"></span>
+
+                        <submission-error location="PCPT217RS"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.PCPT217RS)"
+                            for="@Model.D1c.PCPT217RS"
+                            items="Model.FindingsListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+                <!-- 1b2. %p-tau 217 sample date -->
+                <tr>
+                    <td class="py-4 pl-10 pr-4">
+                        <label asp-for="D1c.PCPT217INT">
+                            <span class="subsubcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.PCPT217INT)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.PCPT217INT"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.PCPT217INT"></span>
+
+                        <submission-error location="PCPT217INT"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.PCPT217INT)"
+                            for="@Model.D1c.PCPT217INT"
+                            items="Model.DateWithinListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+                <!-- 1c. Other plasma biomarker -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.DXOTHPLSMA">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.DXOTHPLSMA)
+                            (SPECIFY)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.DXOTHPLSMA"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.DXOTHPLSMA"></span>
+
+                        <submission-error location="DXOTHPLSMA"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <div class="flex items-center gap-2">
+                            @Html.CheckBox(
+                                "D1c.DXOTHPLSMA",
+                                new {
+                                    @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none",
+                                    data_affects = "true",
+                                    data_affects_toggle_targets = "[ \"D1c.DXOTHPLSMX\",\"D1c.OTHPLSMARS\",\"D1c.OPLSMANLYS\",\"D1c.OPLSMAINT\"]"
+                                }
+                            )
+
+                            <label for="@Html.IdFor(m => m.D1c.DXOTHPLSMA)">
+                                Yes
+                            </label>
+                        </div>
+
+                        <div class="mt-3">
+                            <input asp-for="D1c.DXOTHPLSMX" />
+
+                            <span class="mt-2 text-sm text-red-600"
+                                  asp-validation-for="D1c.DXOTHPLSMX"></span>
+
+                            <submission-error location="DXOTHPLSMX"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- 1c1. Other plasma biomarker result -->
+                <tr>
+                    <td class="py-4 pl-10 pr-4">
+                        <label asp-for="D1c.OTHPLSMARS">
+                            <span class="subsubcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.OTHPLSMARS)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.OTHPLSMARS"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.OTHPLSMARS"></span>
+
+                        <submission-error location="OTHPLSMARS"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.OTHPLSMARS)"
+                            for="@Model.D1c.OTHPLSMARS"
+                            items="Model.FindingsListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+                <!-- 1c2. Other plasma biomarker analysis location -->
+                <tr>
+                    <td class="py-4 pl-10 pr-4">
+                        <label asp-for="D1c.OPLSMANLYS">
+                            <span class="subsubcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.OPLSMANLYS)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.OPLSMANLYS"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.OPLSMANLYS"></span>
+
+                        <submission-error location="OPLSMANLYS"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.OPLSMANLYS)"
+                            for="@Model.D1c.OPLSMANLYS"
+                            items="Model.AnalysisLocationListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+                
+                <!-- 1c3. Other plasma biomarker sample date -->
+                <tr>
+                    <td class="py-4 pl-10 pr-4">
+                        <label asp-for="D1c.OPLSMAINT">
+                            <span class="subsubcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.OPLSMAINT)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.OPLSMAINT"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.OPLSMAINT"></span>
+
+                        <submission-error location="OPLSMAINT"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.OPLSMAINT)"
+                            for="@Model.D1c.OPLSMAINT"
+                            items="Model.DateWithinListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- CSF BIOMARKERS -->
+<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6">
+
+    <!-- CSF SECTION HEADER -->
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-100">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            CSF
+        </p>
+    </div>
+
+    <table class="ml-2 min-w-full table-auto divide-y divide-gray-300">
+
+        <tbody class="subcounterreset divide-y divide-gray-200">
+
+            <!-- 2. CSF biomarkers -->
+            <tr>
+                <td class="py-4 pr-4">
+                    <label asp-for="D1c.DXCSFBIO">
+                        <span class="counter"></span>
+                        @Html.DisplayNameFor(m => m.D1c.DXCSFBIO)
+                    </label>
+
+                    <p class="text-sm text-gray-500"
+                       asp-description-for="D1c.DXCSFBIO"></p>
+
+                    <span class="mt-2 text-sm text-red-600"
+                          asp-validation-for="D1c.DXCSFBIO"></span>
+
+                    <submission-error location="DXCSFBIO"
+                                      errors="Model.BaseForm.UnresolvedErrors" />
+                </td>
+
+                <td class="px-3 py-4">
+                    <radio-button-group
+                        id="@Html.IdFor(m => m.D1c.DXCSFBIO)"
+                        for="@Model.D1c.DXCSFBIO"
+                        items="Model.DXCSFBIOListItems"
+                        ui-behaviors="Model.DXCSFBIOUIBehavior">
+                    </radio-button-group>
+                </td>
+            </tr>
+
+<!-- 2a. p-tau 181 / A?42 -->
+<tr>
+    <td class="py-4 pl-5 pr-4">
+        <label asp-for="D1c.DXPT181AB">
+            <span class="subcounter"></span>
+            @Html.DisplayNameFor(m => m.D1c.DXPT181AB)
+        </label>
+
+        <p class="text-sm text-gray-500"
+           asp-description-for="D1c.DXPT181AB"></p>
+
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.DXPT181AB"></span>
+
+        <submission-error location="DXPT181AB"
+                          errors="Model.BaseForm.UnresolvedErrors" />
+    </td>
+
+    <td class="px-3 py-4">
+        <div class="flex items-center gap-2">
+            @Html.CheckBox(
+                "D1c.DXPT181AB",
+                new {
+                    @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none",
+                    data_affects = "true",
+                    data_affects_toggle_targets = "[ \"D1c.PT181ABRS\",\"D1c.PT181ABAYS\",\"D1c.PT181ABINT\"]"
+                }
+            )
+
+            <label for="@Html.IdFor(m => m.D1c.DXPT181AB)">
+                Yes
+            </label>
+        </div>
+    </td>
+</tr>
+
+            <!-- 2a1. p-tau 181 / A?42 result -->
+            <tr>
+                <td class="py-4 pl-10 pr-4">
+                    <label asp-for="D1c.PT181ABRS">
+                        <span class="subsubcounter"></span>
+                        @Html.DisplayNameFor(m => m.D1c.PT181ABRS)
+                    </label>
+
+                    <p class="text-sm text-gray-500"
+                       asp-description-for="D1c.PT181ABRS"></p>
+
+                    <span class="mt-2 text-sm text-red-600"
+                          asp-validation-for="D1c.PT181ABRS"></span>
+
+                    <submission-error location="PT181ABRS"
+                                      errors="Model.BaseForm.UnresolvedErrors" />
+                </td>
+
+                <td class="px-3 py-4">
+                    <radio-button-group
+                        id="@Html.IdFor(m => m.D1c.PT181ABRS)"
+                        for="@Model.D1c.PT181ABRS"
+                        items="Model.FindingsListItems">
+                    </radio-button-group>
+                </td>
+            </tr>
+
+            <!-- 2a2. p-tau 181 / A?42 analysis location -->
+            <tr>
+                <td class="py-4 pl-10 pr-4">
+                    <label asp-for="D1c.PT181ABAYS">
+                        <span class="subsubcounter"></span>
+                        @Html.DisplayNameFor(m => m.D1c.PT181ABAYS)
+                    </label>
+
+                    <p class="text-sm text-gray-500"
+                       asp-description-for="D1c.PT181ABAYS"></p>
+
+                    <span class="mt-2 text-sm text-red-600"
+                          asp-validation-for="D1c.PT181ABAYS"></span>
+
+                    <submission-error location="PT181ABAYS"
+                                      errors="Model.BaseForm.UnresolvedErrors" />
+                </td>
+
+                <td class="px-3 py-4">
+                    <radio-button-group
+                        id="@Html.IdFor(m => m.D1c.PT181ABAYS)"
+                        for="@Model.D1c.PT181ABAYS"
+                        items="Model.AnalysisLocationListItems">
+                    </radio-button-group>
+                </td>
+            </tr>
+
+            <!-- 2a3. p-tau 181 / A?42 sample date -->
+            <tr>
+                <td class="py-4 pl-10 pr-4">
+                    <label asp-for="D1c.PT181ABINT">
+                        <span class="subsubcounter"></span>
+                        @Html.DisplayNameFor(m => m.D1c.PT181ABINT)
+                    </label>
+
+                    <p class="text-sm text-gray-500"
+                       asp-description-for="D1c.PT181ABINT"></p>
+
+                    <span class="mt-2 text-sm text-red-600"
+                          asp-validation-for="D1c.PT181ABINT"></span>
+
+                    <submission-error location="PT181ABINT"
+                                      errors="Model.BaseForm.UnresolvedErrors" />
+                </td>
+
+                <td class="px-3 py-4">
+                    <radio-button-group
+                        id="@Html.IdFor(m => m.D1c.PT181ABINT)"
+                        for="@Model.D1c.PT181ABINT"
+                        items="Model.DateWithinListItems">
+                    </radio-button-group>
+                </td>
+            </tr>
+
+<!-- 2b. t-tau / A?42 -->
+<tr>
+    <td class="py-4 pl-5 pr-4">
+        <label asp-for="D1c.DXTTABETA">
+            <span class="subcounter"></span>
+            @Html.DisplayNameFor(m => m.D1c.DXTTABETA)
+        </label>
+
+        <p class="text-sm text-gray-500"
+           asp-description-for="D1c.DXTTABETA"></p>
+
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.DXTTABETA"></span>
+
+        <submission-error location="DXTTABETA"
+                          errors="Model.BaseForm.UnresolvedErrors" />
+    </td>
+
+    <td class="px-3 py-4">
+        <div class="flex items-center gap-2">
+            @Html.CheckBox(
+                "D1c.DXTTABETA",
+                new {
+                    @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none",
+                    data_affects = "true",
+                    data_affects_toggle_targets = "[ \"D1c.TTABETARS\",\"D1c.TTABETAINT\"]"
+                }
+            )
+
+            <label for="@Html.IdFor(m => m.D1c.DXTTABETA)">
+                Yes
+            </label>
+        </div>
+    </td>
+</tr>
+
+            <!-- 2b1. t-tau / A?42 result -->
+            <tr>
+                <td class="py-4 pl-10 pr-4">
+                    <label asp-for="D1c.TTABETARS">
+                        <span class="subsubcounter"></span>
+                        @Html.DisplayNameFor(m => m.D1c.TTABETARS)
+                    </label>
+
+                    <p class="text-sm text-gray-500"
+                       asp-description-for="D1c.TTABETARS"></p>
+
+                    <span class="mt-2 text-sm text-red-600"
+                          asp-validation-for="D1c.TTABETARS"></span>
+
+                    <submission-error location="TTABETARS"
+                                      errors="Model.BaseForm.UnresolvedErrors" />
+                </td>
+
+                <td class="px-3 py-4">
+                    <radio-button-group
+                        id="@Html.IdFor(m => m.D1c.TTABETARS)"
+                        for="@Model.D1c.TTABETARS"
+                        items="Model.FindingsListItems">
+                    </radio-button-group>
+                </td>
+            </tr>
+
+            
+            <!-- 2b2. t-tau / A?42 sample date -->
+            <tr>
+                <td class="py-4 pl-10 pr-4">
+                    <label asp-for="D1c.TTABETAINT">
+                        <span class="subsubcounter"></span>
+                        @Html.DisplayNameFor(m => m.D1c.TTABETAINT)
+                    </label>
+
+                    <p class="text-sm text-gray-500"
+                       asp-description-for="D1c.TTABETAINT"></p>
+
+                    <span class="mt-2 text-sm text-red-600"
+                          asp-validation-for="D1c.TTABETAINT"></span>
+
+                    <submission-error location="TTABETAINT"
+                                      errors="Model.BaseForm.UnresolvedErrors" />
+                </td>
+
+                <td class="px-3 py-4">
+                    <radio-button-group
+                        id="@Html.IdFor(m => m.D1c.TTABETAINT)"
+                        for="@Model.D1c.TTABETAINT"
+                        items="Model.DateWithinListItems">
+                    </radio-button-group>
+                </td>
+            </tr>
+
+            <!-- t-tau explanatory note -->
+            <tr>
+                <td colspan="2"
+                    class="py-2 pl-10 text-sm italic text-gray-500">
+                    *t-tau values are not currently analyzed by NCRAD;
+                    they are only available in-house or elsewhere.
+                </td>
+            </tr>
+
+<!-- 2c. A?42 / 40 -->
+<tr>
+    <td class="py-4 pl-5 pr-4">
+        <label asp-for="D1c.DXAB42AB40">
+            <span class="subcounter"></span>
+            @Html.DisplayNameFor(m => m.D1c.DXAB42AB40)
+        </label>
+
+        <p class="text-sm text-gray-500"
+           asp-description-for="D1c.DXAB42AB40"></p>
+
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.DXAB42AB40"></span>
+
+        <submission-error location="DXAB42AB40"
+                          errors="Model.BaseForm.UnresolvedErrors" />
+    </td>
+
+    <td class="px-3 py-4">
+        <div class="flex items-center gap-2">
+            @Html.CheckBox(
+                "D1c.DXAB42AB40",
+                new {
+                    @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none",
+                    data_affects = "true",
+                    data_affects_toggle_targets = "[ \"D1c.AB42AB40RS\",\"D1c.AB42AB40AY\",\"D1c.AB42AB40IT\"]"
+                }
+            )
+
+            <label for="@Html.IdFor(m => m.D1c.DXAB42AB40)">
+                Yes
+            </label>
+        </div>
+    </td>
+</tr>
+
+            <!-- 2c1. A?42 / 40 result -->
+            <tr>
+                <td class="py-4 pl-10 pr-4">
+                    <label asp-for="D1c.AB42AB40RS">
+                        <span class="subsubcounter"></span>
+                        @Html.DisplayNameFor(m => m.D1c.AB42AB40RS)
+                    </label>
+
+                    <p class="text-sm text-gray-500"
+                       asp-description-for="D1c.AB42AB40RS"></p>
+
+                    <span class="mt-2 text-sm text-red-600"
+                          asp-validation-for="D1c.AB42AB40RS"></span>
+
+                    <submission-error location="AB42AB40RS"
+                                      errors="Model.BaseForm.UnresolvedErrors" />
+                </td>
+
+                <td class="px-3 py-4">
+                    <radio-button-group
+                        id="@Html.IdFor(m => m.D1c.AB42AB40RS)"
+                        for="@Model.D1c.AB42AB40RS"
+                        items="Model.FindingsListItems">
+                    </radio-button-group>
+                </td>
+            </tr>
+
+            <!-- 2c2. A?42 / 40 analysis location -->
+            <tr>
+                <td class="py-4 pl-10 pr-4">
+                    <label asp-for="D1c.AB42AB40AY">
+                        <span class="subsubcounter"></span>
+                        @Html.DisplayNameFor(m => m.D1c.AB42AB40AY)
+                    </label>
+
+                    <p class="text-sm text-gray-500"
+                       asp-description-for="D1c.AB42AB40AY"></p>
+
+                    <span class="mt-2 text-sm text-red-600"
+                          asp-validation-for="D1c.AB42AB40AY"></span>
+
+                    <submission-error location="AB42AB40AY"
+                                      errors="Model.BaseForm.UnresolvedErrors" />
+                </td>
+
+                <td class="px-3 py-4">
+                    <radio-button-group
+                        id="@Html.IdFor(m => m.D1c.AB42AB40AY)"
+                        for="@Model.D1c.AB42AB40AY"
+                        items="Model.AnalysisLocationListItems">
+                    </radio-button-group>
+                </td>
+            </tr>
+
+            <!-- 2c3. A?42 / 40 sample date -->
+            <tr>
+                <td class="py-4 pl-10 pr-4">
+                    <label asp-for="D1c.AB42AB40IT">
+                        <span class="subsubcounter"></span>
+                        @Html.DisplayNameFor(m => m.D1c.AB42AB40IT)
+                    </label>
+
+                    <p class="text-sm text-gray-500"
+                       asp-description-for="D1c.AB42AB40IT"></p>
+
+                    <span class="mt-2 text-sm text-red-600"
+                          asp-validation-for="D1c.AB42AB40IT"></span>
+
+                    <submission-error location="AB42AB40IT"
+                                      errors="Model.BaseForm.UnresolvedErrors" />
+                </td>
+
+                <td class="px-3 py-4">
+                    <radio-button-group
+                        id="@Html.IdFor(m => m.D1c.AB42AB40IT)"
+                        for="@Model.D1c.AB42AB40IT"
+                        items="Model.DateWithinListItems">
+                    </radio-button-group>
+                </td>
+            </tr>
+
+<!-- 2d. Other CSF biomarker -->
+<tr>
+    <td class="py-4 pl-5 pr-4">
+        <label asp-for="D1c.DXOTHCSF">
+            <span class="subcounter"></span>
+            @Html.DisplayNameFor(m => m.D1c.DXOTHCSF)
+            (SPECIFY)
+        </label>
+
+        <p class="text-sm text-gray-500"
+           asp-description-for="D1c.DXOTHCSF"></p>
+
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.DXOTHCSF"></span>
+
+        <submission-error location="DXOTHCSF"
+                          errors="Model.BaseForm.UnresolvedErrors" />
+    </td>
+
+    <td class="px-3 py-4">
+        <div class="flex items-center gap-2">
+            @Html.CheckBox(
+                "D1c.DXOTHCSF",
+                new {
+                    @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none",
+                    data_affects = "true",
+                    data_affects_toggle_targets = "[ \"D1c.DXOTHCSFX\",\"D1c.OTHCSFRS\",\"D1c.OCSFANLYS\",\"D1c.OCSFINT\"]"
+                }
+            )
+
+            <label for="@Html.IdFor(m => m.D1c.DXOTHCSF)">
+                Yes
+            </label>
+        </div>
+
+        <div class="mt-3">
+            <input asp-for="D1c.DXOTHCSFX" />
+
+            <span class="mt-2 text-sm text-red-600"
+                  asp-validation-for="D1c.DXOTHCSFX"></span>
+
+            <submission-error location="DXOTHCSFX"
+                              errors="Model.BaseForm.UnresolvedErrors" />
+        </div>
+    </td>
+</tr>
+
+            <!-- 2d1. Other CSF biomarker result -->
+            <tr>
+                <td class="py-4 pl-10 pr-4">
+                    <label asp-for="D1c.OTHCSFRS">
+                        <span class="subsubcounter"></span>
+                        @Html.DisplayNameFor(m => m.D1c.OTHCSFRS)
+                    </label>
+
+                    <p class="text-sm text-gray-500"
+                       asp-description-for="D1c.OTHCSFRS"></p>
+
+                    <span class="mt-2 text-sm text-red-600"
+                          asp-validation-for="D1c.OTHCSFRS"></span>
+
+                    <submission-error location="OTHCSFRS"
+                                      errors="Model.BaseForm.UnresolvedErrors" />
+                </td>
+
+                <td class="px-3 py-4">
+                    <radio-button-group
+                        id="@Html.IdFor(m => m.D1c.OTHCSFRS)"
+                        for="@Model.D1c.OTHCSFRS"
+                        items="Model.FindingsListItems">
+                    </radio-button-group>
+                </td>
+            </tr>
+
+            <!-- 2d2. Other CSF biomarker analysis location -->
+            <tr>
+                <td class="py-4 pl-10 pr-4">
+                    <label asp-for="D1c.OCSFANLYS">
+                        <span class="subsubcounter"></span>
+                        @Html.DisplayNameFor(m => m.D1c.OCSFANLYS)
+                    </label>
+
+                    <p class="text-sm text-gray-500"
+                       asp-description-for="D1c.OCSFANLYS"></p>
+
+                    <span class="mt-2 text-sm text-red-600"
+                          asp-validation-for="D1c.OCSFANLYS"></span>
+
+                    <submission-error location="OCSFANLYS"
+                                      errors="Model.BaseForm.UnresolvedErrors" />
+                </td>
+
+                <td class="px-3 py-4">
+                    <radio-button-group
+                        id="@Html.IdFor(m => m.D1c.OCSFANLYS)"
+                        for="@Model.D1c.OCSFANLYS"
+                        items="Model.AnalysisLocationListItems">
+                    </radio-button-group>
+                </td>
+            </tr>
+
+            
+            <!-- 2d3. Other CSF biomarker sample date -->
+            <tr>
+                <td class="py-4 pl-10 pr-4">
+                    <label asp-for="D1c.OCSFINT">
+                        <span class="subsubcounter"></span>
+                        @Html.DisplayNameFor(m => m.D1c.OCSFINT)
+                    </label>
+
+                    <p class="text-sm text-gray-500"
+                       asp-description-for="D1c.OCSFINT"></p>
+
+                    <span class="mt-2 text-sm text-red-600"
+                          asp-validation-for="D1c.OCSFINT"></span>
+
+                    <submission-error location="OCSFINT"
+                                      errors="Model.BaseForm.UnresolvedErrors" />
+                </td>
+
+                <td class="px-3 py-4">
+                    <radio-button-group
+                        id="@Html.IdFor(m => m.D1c.OCSFINT)"
+                        for="@Model.D1c.OCSFINT"
+                        items="Model.DateWithinListItems">
+                    </radio-button-group>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+
+
+<!-- IMAGING -->
+<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
+
+    <!-- Imaging Heading -->
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-200">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            Imaging
+        </p>
+    </div>
+
+
+    <!-- AMYLOID PET -->
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-100">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            Amyloid PET
+        </p>
+    </div>
+
+    <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6">
+
+        <table class="ml-2 min-w-full table-auto divide-y divide-gray-300">
+
+            <tbody class="subcounterreset divide-y divide-gray-200">
+
+                <!-- 3. Amyloid PET Used -->
+                <tr>
+                    <td class="py-4 pr-4">
+                        <label asp-for="D1c.DXAPET">
+                            <span class="counter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.DXAPET)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.DXAPET"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.DXAPET"></span>
+
+                        <submission-error location="DXAPET"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.DXAPET)"
+                            for="@Model.D1c.DXAPET"
+                            items="Model.DXAPETListItems"
+                            ui-behaviors="Model.DXApetUIBehavior">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+
+                <!-- 3a. Amyloid PET Result -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.APETRS">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.APETRS)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.APETRS"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.APETRS"></span>
+
+                        <submission-error location="APETRS"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.APETRS)"
+                            for="@Model.D1c.APETRS"
+                            items="Model.PETFindingsListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+
+                <!-- 3b. How were amyloid PET results obtained? -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <span class="subcounter"></span>
+
+                        <span class="font-medium">
+                            How were amyloid PET results obtained?
+                        </span>
+
+                        <p class="text-sm text-gray-500">
+                            Select all that apply.
+                        </p>
+                    </td>
+
+                    <td class="px-3 py-4">
+
+                        <!-- Visual Read -->
+                        <div class="flex items-center gap-2">
+                            @Html.CheckBox("D1c.APETVIS", Model.D1c.APETVIS,
+                                new { @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" })
+
+                            <label asp-for="D1c.APETVIS">
+                                Visual Read
+                            </label>
+                        </div>
+
+                        <span class="mt-1 text-sm text-red-600"
+                              asp-validation-for="D1c.APETVIS"></span>
+
+                        <submission-error location="APETVIS"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+
+
+                        <!-- Quantitative -->
+                        <div class="mt-3 flex items-center gap-2">
+                            @Html.CheckBox("D1c.APETQUANT", Model.D1c.APETQUANT,
+                                new { @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" })
+
+                            <label asp-for="D1c.APETQUANT">
+                                Quantitative
+                            </label>
+                        </div>
+
+                        <span class="mt-1 text-sm text-red-600"
+                              asp-validation-for="D1c.APETQUANT"></span>
+
+                        <submission-error location="APETQUANT"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+
+                    </td>
+                </tr>
+
+                <!-- 3c. Analysis Location -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.APETANLYS">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.APETANLYS)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.APETANLYS"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.APETANLYS"></span>
+
+                        <submission-error location="APETANLYS"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.APETANLYS)"
+                            for="@Model.D1c.APETANLYS"
+                            items="Model.PETAnalysisLocationListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+
+                
+                <!-- 3d. Date Within +/- 12 Months -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.APETINT">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.APETINT)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.APETINT"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.APETINT"></span>
+
+                        <submission-error location="APETINT"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.APETINT)"
+                            for="@Model.D1c.APETINT"
+                            items="Model.DateWithinListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<!-- SECTION 4: TAU PET / CORE 2 -->
+<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
+
+    <!-- Core 2 Heading -->
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-100">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            Core 2
+        </p>
+    </div>
+
+    <!-- T2 Heading -->
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-300">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            T2 (AD tau proteinopathy)
+        </p>
+    </div>
+
+
+    <!-- Tau PET Table -->
+    <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6">
+
+        <table class="ml-2 min-w-full table-auto divide-y divide-gray-300">
+
+            <tbody class="subcounterreset divide-y divide-gray-200">
+
+                <!-- 4. Tau PET Used -->
+                <tr>
+                    <td class="py-4 pr-4">
+                        <label asp-for="D1c.DXTAUPET">
+                            <span class="counter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.DXTAUPET)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.DXTAUPET"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.DXTAUPET"></span>
+
+                        <submission-error location="DXTAUPET"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.DXTAUPET)"
+                            for="@Model.D1c.DXTAUPET"
+                            items="Model.DXTAUPETListItems"
+                            ui-behaviors="Model.DXTaupetUIBehavior">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+
+                <!-- MTL Subheading -->
+                <tr>
+                    <td colspan="2" class="bg-gray-300 px-4 py-2">
+                        <p class="font-semibold leading-6 text-indigo-900">
+                            MTL
+                        </p>
+                    </td>
+                </tr>
+
+
+                <!-- 4a. Tau PET MTL Result -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.TPETMTLRS">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.TPETMTLRS)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.TPETMTLRS"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.TPETMTLRS"></span>
+
+                        <submission-error location="TPETMTLRS"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.TPETMTLRS)"
+                            for="@Model.D1c.TPETMTLRS"
+                            items="Model.PETFindingsListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+
+                <!-- 4b. Tau PET MTL Methods -->
+                    <tr>
+                        <td class="py-4 pl-5 pr-4">
+                            <span class="subcounter"></span>
+
+                            <span class="font-medium">
+                                How were tau PET MTL results obtained?
+                            </span>
+
+                            <p class="text-sm text-gray-500">
+                                Select all that apply.
+                            </p>
+                        </td>
+
+                        <td class="px-3 py-4">
+
+                            <!-- Visual Read -->
+                            <div class="flex items-center gap-2">
+                                @Html.CheckBox("D1c.TPETMTLVIS", Model.D1c.TPETMTLVIS,
+                                    new { @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" })
+
+                                <label asp-for="D1c.TPETMTLVIS">
+                                    Visual Read
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.TPETMTLVIS"></span>
+
+                            <submission-error location="TPETMTLVIS"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+
+
+                            <!-- Quantitative -->
+                            <div class="mt-3 flex items-center gap-2">
+                                @Html.CheckBox("D1c.TPETMTLQNT", Model.D1c.TPETMTLQNT,
+                                    new { @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" })
+
+                                <label asp-for="D1c.TPETMTLQNT">
+                                    Quantitative
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.TPETMTLQNT"></span>
+
+                            <submission-error location="TPETMTLQNT"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+
+                        </td>
+                    </tr>
+                
+                <!-- 4c. Tau PET MTL Analysis Location -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.TPETMTLAYS">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.TPETMTLAYS)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.TPETMTLAYS"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.TPETMTLAYS"></span>
+
+                        <submission-error location="TPETMTLAYS"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.TPETMTLAYS)"
+                            for="@Model.D1c.TPETMTLAYS"
+                            items="Model.PETAnalysisLocationListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+
+                <!-- Neocortical Subheading -->
+                <tr>
+                    <td colspan="2" class="bg-gray-300 px-4 py-2">
+                        <p class="font-semibold leading-6 text-indigo-900">
+                            Neocortical
+                        </p>
+                    </td>
+                </tr>
+
+
+                <!-- 4d. Tau PET Neocortical Result -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.TPETNEORS">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.TPETNEORS)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.TPETNEORS"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.TPETNEORS"></span>
+
+                        <submission-error location="TPETNEORS"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.TPETNEORS)"
+                            for="@Model.D1c.TPETNEORS"
+                            items="Model.PETFindingsListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+
+                <!-- 4e. Tau PET Neocortical Methods -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <span class="subcounter"></span>
+
+                        <span class="font-medium">
+                            How were tau PET neocortical results obtained?
+                        </span>
+
+                        <p class="text-sm text-gray-500">
+                            Select all that apply.
+                        </p>
+                    </td>
+
+                    <td class="px-3 py-4">
+
+                        <!-- Visual Read -->
+                        <div class="flex items-center gap-2">
+                            @Html.CheckBox("D1c.TPETNEOVIS", Model.D1c.TPETNEOVIS,
+                                new { @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none" })
+
+                            <label asp-for="D1c.TPETNEOVIS">
+                                Visual Read
+                            </label>
+                        </div>
+
+                        <span class="mt-1 text-sm text-red-600"
+                              asp-validation-for="D1c.TPETNEOVIS"></span>
+
+                        <submission-error location="TPETNEOVIS"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+
+
+                        <!-- Quantitative -->
+                        <div class="mt-3 flex items-center gap-2">
+                            @Html.CheckBox("D1c.TPETNEOQNT", Model.D1c.TPETNEOQNT,
+                                new { @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:disabled:shadow-none" })
+
+                            <label asp-for="D1c.TPETNEOQNT">
+                                Quantitative
+                            </label>
+                        </div>
+
+                        <span class="mt-1 text-sm text-red-600"
+                              asp-validation-for="D1c.TPETNEOQNT"></span>
+
+                        <submission-error location="TPETNEOQNT"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+
+                    </td>
+                </tr>
+
+                <!-- 4f. Tau PET Neocortical Analysis Location -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.TPETNEOAYS">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.TPETNEOAYS)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.TPETNEOAYS"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.TPETNEOAYS"></span>
+
+                        <submission-error location="TPETNEOAYS"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.TPETNEOAYS)"
+                            for="@Model.D1c.TPETNEOAYS"
+                            items="Model.PETAnalysisLocationListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+
+                
+<!-- 4g. Date Within +/- 12 Months -->
+<tr>
+    <td class="py-4 pl-5 pr-4">
+        <label asp-for="D1c.DXTAUPTINT">
+            <span class="subcounter"></span>
+            @Html.DisplayNameFor(m => m.D1c.DXTAUPTINT)
+        </label>
+
+        <p class="text-sm text-gray-500"
+           asp-description-for="D1c.DXTAUPTINT"></p>
+
+        <span class="mt-2 text-sm text-red-600"
+              asp-validation-for="D1c.DXTAUPTINT"></span>
+
+        <submission-error location="DXTAUPTINT"
+                          errors="Model.BaseForm.UnresolvedErrors" />
+    </td>
+
+    <td class="px-3 py-4">
+        <radio-button-group
+            id="@Html.IdFor(m => m.D1c.DXTAUPTINT)"
+            for="@Model.D1c.DXTAUPTINT"
+            items="Model.DateWithinListItems">
+        </radio-button-group>
+    </td>
+</tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<!-- SECTION 5: MRI / Ischemia / CAA -->
+
+
+<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
+
+    <!-- Biomarkers Heading -->
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-100">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            Biomarkers of non-AD co-pathology
+        </p>
+    </div>
+
+    <!-- Vascular Brain Injury Heading -->
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-300">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            V (vascular brain injury)
+        </p>
+    </div>
+
+    <!-- Infarction / Ischemia Heading -->
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-200">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            Infarction on MRI or WMH consistent with ischemia
+        </p>
+    </div>
+
+    <!-- MRI / Ischemia Table -->
+    <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6">
+
+        <table class="ml-2 min-w-full table-auto divide-y divide-gray-300">
+
+            <tbody class="subcounterreset divide-y divide-gray-200">
+
+                <!-- 5. Was Imaging Used? -->
+                <tr>
+                    <td class="py-4 pr-4">
+                        <label asp-for="D1c.INFORISCH">
+                            <span class="counter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.INFORISCH)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.INFORISCH"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.INFORISCH"></span>
+
+                        <submission-error location="INFORISCH"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.INFORISCH)"
+                            for="@Model.D1c.INFORISCH"
+                            items="Model.INFORISCHListItems"
+                            ui-behaviors="Model.InforischUIBehavior">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+                <!-- 5a. Imaging Results -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <span class="subcounter"></span>
+                        <span class="font-medium">
+                            Imaging result
+                        </span>
+
+                        <p class="text-sm text-gray-500">
+                            Select all that apply.
+                        </p>
+                    </td>
+
+                    <td class="px-3 py-4">
+
+                        <!-- Infarction on MRI (Parent) -->
+                        <div>
+                            <div class="flex items-center gap-2">
+                                @Html.CheckBox(
+                                    "D1c.IMGRSINF",
+                                    new {
+                                        @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none",
+                                        data_affects = "true",
+                                        data_affects_toggle_targets = "[ \"D1c.IMGRSINFLC\",\"D1c.IMGRSINFCT\"]"
+                                    })
+
+                                <label asp-for="D1c.IMGRSINF">
+                                    Infarction on MRI
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.IMGRSINF"></span>
+
+                            <submission-error location="IMGRSINF"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+
+                            <!-- Nested Infarction Sub-options -->
+                            <div class="ml-8 mt-3 border-l-2 border-gray-200 pl-4 space-y-3">
+
+                                <!-- Lacunar -->
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        @Html.CheckBox("D1c.IMGRSINFLC",
+                                            new {
+                                                @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none"
+                                            })
+
+                                        <label asp-for="D1c.IMGRSINFLC">
+                                            Lacunar
+                                        </label>
+                                    </div>
+
+                                    <span class="mt-1 text-sm text-red-600"
+                                          asp-validation-for="D1c.IMGRSINFLC"></span>
+
+                                    <submission-error location="IMGRSINFLC"
+                                                      errors="Model.BaseForm.UnresolvedErrors" />
+                                </div>
+
+                                <!-- Cortical -->
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        @Html.CheckBox("D1c.IMGRSINFCT",
+                                            new {
+                                                @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none"
+                                            })
+
+                                        <label asp-for="D1c.IMGRSINFCT">
+                                            Cortical
+                                        </label>
+                                    </div>
+
+                                    <span class="mt-1 text-sm text-red-600"
+                                          asp-validation-for="D1c.IMGRSINFCT"></span>
+
+                                    <submission-error location="IMGRSINFCT"
+                                                      errors="Model.BaseForm.UnresolvedErrors" />
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Microbleeds -->
+                        <div class="mt-4">
+                            <div class="flex items-center gap-2">
+                                @Html.CheckBox("D1c.IMGRSMICR",
+                                    new {
+                                        @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none"
+                                    })
+
+                                <label asp-for="D1c.IMGRSMICR">
+                                    Microbleeds
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.IMGRSMICR"></span>
+
+                            <submission-error location="IMGRSMICR"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+                        </div>
+
+                        <!-- WMH -->
+                        <div class="mt-3">
+                            <div class="flex items-center gap-2">
+                                @Html.CheckBox("D1c.IMGRSWMH",
+                                    new {
+                                        @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none"
+                                    })
+
+                                <label asp-for="D1c.IMGRSWMH">
+                                    WMH
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.IMGRSWMH"></span>
+
+                            <submission-error location="IMGRSWMH"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+                        </div>
+
+                        <!-- Superficial Siderosis -->
+                        <div class="mt-3">
+                            <div class="flex items-center gap-2">
+                                @Html.CheckBox("D1c.IMGRSSPSID",
+                                    new {
+                                        @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none"
+                                    })
+
+                                <label asp-for="D1c.IMGRSSPSID">
+                                    Superficial siderosis
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.IMGRSSPSID"></span>
+
+                            <submission-error location="IMGRSSPSID"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+                        </div>
+
+                        <!-- Other -->
+                        <div class="mt-3">
+
+                            <div class="flex items-center gap-2">
+                                @Html.CheckBox(
+                                    "D1c.IMGRSOTH",
+                                    new {
+                                        @class = "h-4 w-4 rounded border-gray-400 text-indigo-600 focus:ring-indigo-600 disabled:bg-slate-50 disabled:text-slate-500 disabled:border-slate-200 disabled:shadow-none",
+                                        data_affects = "true",
+                                        data_affects_toggle_targets = "[ \"D1c.IMGRSOTHX\"]"
+                                    })
+
+                                <label asp-for="D1c.IMGRSOTH">
+                                    Other
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.IMGRSOTH"></span>
+
+                            <submission-error location="IMGRSOTH"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+
+                            <!-- Other Specification -->
+                            <div class="ml-7 mt-3">
+                                <label asp-for="D1c.IMGRSOTHX">
+                                    <span></span>
+                                    @Html.DisplayNameFor(m => m.D1c.IMGRSOTHX)
+                                </label>
+
+                                <p class="text-sm text-gray-500"
+                                   asp-description-for="D1c.IMGRSOTHX"></p>
+
+                                <input asp-for="D1c.IMGRSOTHX" />
+
+                                <span class="mt-2 text-sm text-red-600"
+                                      asp-validation-for="D1c.IMGRSOTHX"></span>
+
+                                <submission-error location="IMGRSOTHX"
+                                                  errors="Model.BaseForm.UnresolvedErrors" />
+                            </div>
+
+                        </div>
+
+                    </td>
+                </tr>
+
+                <!-- 5b. Date Within +/- 12 Months -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.IMGRSINT">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.IMGRSINT)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.IMGRSINT"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.IMGRSINT"></span>
+
+                        <submission-error location="IMGRSINT"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.IMGRSINT)"
+                            for="@Model.D1c.IMGRSINT"
+                            items="Model.DateWithinListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+<!-- SECTION 6: ?Syn-SAA -->
+
+<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
+
+    <!-- S Heading -->
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-300">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            S (?-synuclein)
+        </p>
+    </div>
+
+    <!-- ?Syn-SAA Heading -->
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-gray-200">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            ?Syn-SAA*
+        </p>
+    </div>
+
+    <!-- ?Syn-SAA Table -->
+    <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6">
+
+        <table class="ml-2 min-w-full table-auto divide-y divide-gray-300">
+
+            <tbody class="subcounterreset divide-y divide-gray-200">
+
+                <!-- 6. ?Syn-SAA Used -->
+                <tr>
+                    <td class="py-4 pr-4">
+                        <label asp-for="D1c.DXASYN">
+                            <span class="counter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.DXASYN)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.DXASYN"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.DXASYN"></span>
+
+                        <submission-error location="DXASYN"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.DXASYN)"
+                            for="@Model.D1c.DXASYN"
+                            items="Model.DXASYNListItems"
+                            ui-behaviors="Model.DXAsynUIBehavior">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+                <!-- 6a. ?Syn-SAA Result -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.ASYNRS">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.ASYNRS)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.ASYNRS"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.ASYNRS"></span>
+
+                        <submission-error location="ASYNRS"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.ASYNRS)"
+                            for="@Model.D1c.ASYNRS"
+                            items="Model.FindingsListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+                <!-- 6b. ?Syn-SAA Assay -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.ASYNASSAY">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.ASYNASSAY)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.ASYNASSAY"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.ASYNASSAY"></span>
+
+                        <submission-error location="ASYNASSAY"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.ASYNASSAY)"
+                            for="@Model.D1c.ASYNASSAY"
+                            items="Model.ASynAssayListItems"
+                            ui-behaviors="Model.AsynassayUIBehavior">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+                <!-- 6b1. Other Assay Specification -->
+                <tr>
+                    <td class="py-4 pl-10 pr-4">
+                        <label asp-for="D1c.ASYNASSAYX">
+                            <span class="subsubcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.ASYNASSAYX)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.ASYNASSAYX"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.ASYNASSAYX"></span>
+
+                        <submission-error location="ASYNASSAYX"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <input asp-for="D1c.ASYNASSAYX" />
+                    </td>
+                </tr>
+
+                <!-- 6c. Analysis Location -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.ASYNANLYSX">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.ASYNANLYSX)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.ASYNANLYSX"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.ASYNANLYSX"></span>
+
+                        <submission-error location="ASYNANLYSX"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <input asp-for="D1c.ASYNANLYSX" />
+                    </td>
+                </tr>
+
+                <!-- 6d. Date Within +/- 12 Months -->
+                <tr>
+                    <td class="py-4 pl-5 pr-4">
+                        <label asp-for="D1c.ASYNINT">
+                            <span class="subcounter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.ASYNINT)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.ASYNINT"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.ASYNINT"></span>
+
+                        <submission-error location="ASYNINT"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="px-3 py-4">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.ASYNINT)"
+                            for="@Model.D1c.ASYNINT"
+                            items="Model.DateWithinListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+<!-- SECTION 7. AA Biological Biomarker Criteria -->
+
+<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
+
+    <!-- AA Biological Biomarker Criteria Table -->
+    <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6">
+
+        <table class="ml-2 min-w-full table-auto divide-y divide-gray-300">
+
+            <tbody class="subcounterreset divide-y divide-gray-200">
+
+                <!-- 7. AA Biological Biomarker Criteria -->
+                <tr>
+                    <td class="py-4 pr-4">
+                        <label asp-for="D1c.AACRITMET">
+                            <span class="counter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.AACRITMET)
+                        </label>
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.AACRITMET"></p>
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.AACRITMET"></span>
+                        <submission-error location="AACRITMET"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+                    <td class="py-4 px-3">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.AACRITMET)"
+                            for="@Model.D1c.AACRITMET"
+                            items="Model.AACRITMETListItems"
+                            ui-behaviors="Model.AacritmetUIBehavior">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+
+
+<!-- SECTION 8. Core 1 Biomarker Selection -->
+
+<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
+
+    <!-- Core 1 Biomarker Selection Table -->
+    <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6">
+
+        <table class="ml-2 min-w-full table-auto divide-y divide-gray-300">
+
+            <tbody class="subcounterreset divide-y divide-gray-200">
+
+                <!-- 8. Core 1 Biomarker Selection -->
+                <tr>
+                    <td class="py-4 pr-4">
+                        <span class="counter"></span>
+                        <span class="font-medium">
+                            Which Core 1 biomarker was used to make this determination?
+                        </span>
+                        <p class="text-sm text-gray-500">
+                            Select all that apply.
+                        </p>
+                    </td>
+
+                    <td class="py-4 px-3">
+
+                        <!-- Imaging -->
+                        <div class="mb-3">
+                            <p class="font-semibold text-sm text-gray-700">
+                                Imaging
+                            </p>
+
+                            <div class="mt-2 flex items-center gap-2">
+                                @Html.CheckBox("D1c.CR1APET", Model.D1c.CR1APET)
+                                <label asp-for="D1c.CR1APET">
+                                    Amyloid PET
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.CR1APET"></span>
+
+                            <submission-error location="CR1APET"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+                        </div>
+
+                        <!-- Plasma -->
+                        <div class="mb-3">
+                            <p class="font-semibold text-sm text-gray-700">
+                                Plasma
+                            </p>
+
+                            <!-- p-tau217 -->
+                            <div class="mt-2 flex items-center gap-2">
+                                @Html.CheckBox("D1c.CR1PTAU217", Model.D1c.CR1PTAU217)
+                                <label asp-for="D1c.CR1PTAU217">
+                                    p-tau217
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.CR1PTAU217"></span>
+
+                            <submission-error location="CR1PTAU217"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+
+                            <!-- %p-tau217 -->
+                            <div class="mt-2 flex items-center gap-2">
+                                @Html.CheckBox("D1c.CR1PCPT217", Model.D1c.CR1PCPT217)
+                                <label asp-for="D1c.CR1PCPT217">
+                                    %p-tau217
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.CR1PCPT217"></span>
+
+                            <submission-error location="CR1PCPT217"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+                        </div>
+
+                        <!-- CSF -->
+                        <div class="mb-3">
+                            <p class="font-semibold text-sm text-gray-700">
+                                CSF
+                            </p>
+
+                            <!-- p-tau181/A?42 -->
+                            <div class="mt-2 flex items-center gap-2">
+                                @Html.CheckBox("D1c.CR1PT181AB", Model.D1c.CR1PT181AB)
+                                <label asp-for="D1c.CR1PT181AB">
+                                    p-tau181/A?42
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.CR1PT181AB"></span>
+
+                            <submission-error location="CR1PT181AB"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+
+                            <!-- t-tau/A?42 -->
+                            <div class="mt-2 flex items-center gap-2">
+                                @Html.CheckBox("D1c.CR1TTABETA", Model.D1c.CR1TTABETA)
+                                <label asp-for="D1c.CR1TTABETA">
+                                    t-tau/A?42
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.CR1TTABETA"></span>
+
+                            <submission-error location="CR1TTABETA"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+
+                            <!-- A?42/40 -->
+                            <div class="mt-2 flex items-center gap-2">
+                                @Html.CheckBox("D1c.C1AB42AB40", Model.D1c.C1AB42AB40)
+                                <label asp-for="D1c.C1AB42AB40">
+                                    A?42/40
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.C1AB42AB40"></span>
+
+                            <submission-error location="C1AB42AB40"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+                        </div>
+
+                        <!-- Other -->
+                        <div>
+                            <p class="font-semibold text-sm text-gray-700">
+                                Other
+                            </p>
+
+                            <div class="mt-2 flex items-center gap-2">
+                                @Html.CheckBox(
+                                    "D1c.CR1OTH",
+                                    Model.D1c.CR1OTH,
+                                    new {
+                                        data_affects = "true",
+                                        data_affects_toggle_targets = "[ \"D1c.CR1OTHX\"]"
+                                    }
+                                )
+                                <label asp-for="D1c.CR1OTH">
+                                    Other (SPECIFY)
+                                </label>
+                            </div>
+
+                            <span class="mt-1 text-sm text-red-600"
+                                  asp-validation-for="D1c.CR1OTH"></span>
+
+                            <submission-error location="CR1OTH"
+                                              errors="Model.BaseForm.UnresolvedErrors" />
+
+                            <!-- Other Specification -->
+                            <div class="mt-3 ml-6 subsubcounterreset">
+                                <label asp-for="D1c.CR1OTHX">
+                                    <span class="subsubcounter"></span>
+                                    @Html.DisplayNameFor(m => m.D1c.CR1OTHX)
+                                </label>
+
+                                <p class="text-sm text-gray-500"
+                                   asp-description-for="D1c.CR1OTHX"></p>
+
+                                <input asp-for="D1c.CR1OTHX" />
+
+                                <span class="mt-1 text-sm text-red-600"
+                                      asp-validation-for="D1c.CR1OTHX"></span>
+
+                                <submission-error location="CR1OTHX"
+                                                  errors="Model.BaseForm.UnresolvedErrors" />
+                            </div>
+                        </div>
+
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- SECTION 9. Biological Stage -->
+
+<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
+
+    <!-- Section Heading -->
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-100">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            Section 2 – Biological staging for individuals on the Alzheimer’s disease continuum
+        </p>
+    </div>
+
+    <!-- Instructions -->
+    <div class="mt-2">
+        <p class="text-sm text-gray-900">
+            Use the information above to select the biological stage of the participant:
+        </p>
+    </div>
+
+    <!-- Biological Stage Table -->
+    <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6">
+
+        <table class="ml-2 min-w-full table-auto divide-y divide-gray-300">
+
+            <tbody class="subcounterreset divide-y divide-gray-200">
+
+                <!-- 9. Biological Stage -->
+                <tr>
+                    <td class="py-4 pr-4">
+                        <label asp-for="D1c.BIOSTAGE">
+                            <span class="counter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.BIOSTAGE)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.BIOSTAGE"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.BIOSTAGE"></span>
+
+                        <submission-error location="BIOSTAGE"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="py-4 px-3">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.BIOSTAGE)"
+                            for="@Model.D1c.BIOSTAGE"
+                            items="Model.BioStageListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- SECTION 10. Clinical AD Stage -->
+
+<div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6 subcounterreset">
+
+    <!-- Section Heading -->
+    <div class="-ml-2 -mt-2 flex flex-wrap items-baseline bg-indigo-100">
+        <p class="ml-2 mt-1 truncate font-semibold leading-6 text-indigo-900">
+            Section 3 – Clinical staging for individuals on the Alzheimer’s disease continuum
+        </p>
+    </div>
+
+    <!-- Clinical Stage Instructions -->
+    <div class="mt-2 space-y-4">
+
+        <p class="text-sm text-gray-900">
+            Review the clinical stage descriptions below before selecting the participant's clinical AD stage.
+        </p>
+
+        <!-- Stage 0 -->
+        <div class="border-l-4 border-gray-300 pl-4 py-1">
+            <p class="font-semibold text-sm text-indigo-900">
+                Stage 0 – Asymptomatic, deterministic gene
+            </p>
+            <ul class="mt-1 ml-4 list-disc text-sm text-gray-600">
+                <li>No evidence of clinical change. Biomarkers in normal range.</li>
+            </ul>
+            <p class="mt-2 text-sm italic text-gray-500">
+                Note: Participants with Down Syndrome may not be fully independent even in Stage 0 because of underlying
+                intellectual disability. In these participants, decline in functional independence from baseline may be
+                a more appropriate indicator of stage.
+            </p>
+        </div>
+
+        <!-- Stage 1 -->
+        <div class="border-l-4 border-gray-300 pl-4 py-1">
+            <p class="font-semibold text-sm text-indigo-900">
+                Stage 1 – Asymptomatic, biomarker evidence only
+            </p>
+            <ul class="mt-1 ml-4 list-disc text-sm text-gray-600 space-y-1">
+                <li>Performance within expected range on objective cognitive tests.</li>
+                <li>No evidence of recent cognitive decline or new symptoms.</li>
+            </ul>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="border-l-4 border-gray-300 pl-4 py-1">
+            <p class="font-semibold text-sm text-indigo-900">
+                Stage 2 – Transitional decline: Mild detectable change, but minimal impact on daily function
+            </p>
+            <ul class="mt-1 ml-4 list-disc text-sm text-gray-600 space-y-1">
+                <li>Normal performance within expected range on objective cognitive tests.</li>
+                <li>Decline from previous level of cognitive or neurobehavioral function that represents a change from individual baseline within the past 1 to 3 years, and has been persistent for at least 6 months.</li>
+                <li>May be documented by evidence of subtle decline on longitudinal cognitive testing, which may involve memory or other cognitive domains but performance still within normal range.</li>
+                <li>May be documented through subjective report of cognitive decline (SCD).</li>
+                <li>May be documented with recent-onset change in mood, anxiety, motivation not explained by life events.</li>
+                <li>Remains fully independent with no or minimal functional impact on activities of daily living (ADLs).</li>
+            </ul>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="border-l-4 border-gray-300 pl-4 py-1">
+            <p class="font-semibold text-sm text-indigo-900">
+                Stage 3 – Cognitive impairment with early functional impact
+            </p>
+            <ul class="mt-1 ml-4 list-disc text-sm text-gray-600 space-y-1">
+                <li>Performance in the impaired/abnormal range on objective cognitive tests.</li>
+                <li>Evidence of decline from baseline, documented by the individual's report or by an observer's (e.g., study partner) report or by change on longitudinal cognitive testing or neurobehavioral assessments.</li>
+                <li>Performs daily life activities independently but cognitive difficulty may result in detectable functional impact on complex ADLs (i.e., may take more time or be less efficient but still can complete – either self-reported or corroborated by an observer).</li>
+            </ul>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="border-l-4 border-gray-300 pl-4 py-1">
+            <p class="font-semibold text-sm text-indigo-900">
+                Stage 4 – Dementia with mild functional impairment
+            </p>
+            <ul class="mt-1 ml-4 list-disc text-sm text-gray-600">
+                <li>Progressive cognitive and mild functional impairment on instrumental ADLs, with independence in basic ADLs.</li>
+            </ul>
+        </div>
+
+        <!-- Stage 5 -->
+        <div class="border-l-4 border-gray-300 pl-4 py-1">
+            <p class="font-semibold text-sm text-indigo-900">
+                Stage 5 – Dementia with moderate functional impairment
+            </p>
+            <ul class="mt-1 ml-4 list-disc text-sm text-gray-600">
+                <li>Progressive cognitive and moderate functional impairment on basic ADLs requiring assistance.</li>
+            </ul>
+        </div>
+
+        <!-- Stage 6 -->
+        <div class="border-l-4 border-gray-300 pl-4 py-1">
+            <p class="font-semibold text-sm text-indigo-900">
+                Stage 6 – Dementia with severe functional impairment
+            </p>
+            <ul class="mt-1 ml-4 list-disc text-sm text-gray-600">
+                <li>Progressive cognitive and functional impairment, and complete dependence for basic ADLs.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <!-- Clinical AD Stage Table -->
+    <div class="sm:grid sm:grid-cols-1 sm:items-start sm:gap-4 sm:py-6">
+
+        <table class="ml-2 min-w-full table-auto divide-y divide-gray-300">
+
+            <tbody class="subcounterreset divide-y divide-gray-200">
+
+                <!-- 10. Clinical AD Stage -->
+                <tr>
+                    <td class="py-4 pr-4">
+                        <label asp-for="D1c.CLINSTAGE">
+                            <span class="counter"></span>
+                            @Html.DisplayNameFor(m => m.D1c.CLINSTAGE)
+                        </label>
+
+                        <p class="text-sm text-gray-500"
+                           asp-description-for="D1c.CLINSTAGE"></p>
+
+                        <span class="mt-2 text-sm text-red-600"
+                              asp-validation-for="D1c.CLINSTAGE"></span>
+
+                        <submission-error location="CLINSTAGE"
+                                          errors="Model.BaseForm.UnresolvedErrors" />
+                    </td>
+
+                    <td class="py-4 px-3">
+                        <radio-button-group
+                            id="@Html.IdFor(m => m.D1c.CLINSTAGE)"
+                            for="@Model.D1c.CLINSTAGE"
+                            items="Model.ClinicalStageListItems">
+                        </radio-button-group>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+</div>
+<partial name="_FormFooter" for="@Model.D1c" />

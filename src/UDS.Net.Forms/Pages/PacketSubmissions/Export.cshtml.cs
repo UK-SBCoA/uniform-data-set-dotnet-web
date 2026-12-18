@@ -61,14 +61,11 @@ namespace UDS.Net.Forms.Pages.PacketSubmissions
             if (packetSubmission == null)
                 return NotFound();
 
-            // D1c fields are required for visits on or after July 14, 2026.
-            bool includeD1cColumns = packet.VISIT_DATE >= D1cEffectiveDate;
-
             using (var csv = new CsvWriter(streamWriter, CultureInfo.InvariantCulture, true))
             {
-                WriteHeader(csv, packetSubmission, includeD1cColumns);
+                WriteHeader(csv, packetSubmission);
 
-                await WritePacketDataAsync(csv, packetSubmission, participant, packet, includeD1cColumns);
+                await WritePacketDataAsync(csv, packetSubmission, participant, packet);
             }
 
             memoryStream.Position = 0;
@@ -156,11 +153,11 @@ namespace UDS.Net.Forms.Pages.PacketSubmissions
             {
                 var firstPacket = packetsToExport[0];
 
-                WriteHeader(csv, firstPacket.Submission, includeD1cColumns);
+                WriteHeader(csv, firstPacket.Submission);
 
                 foreach (var item in packetsToExport)
                 {
-                    await WritePacketDataAsync(csv, item.Submission, item.Participant, item.Packet, includeD1cColumns);
+                    await WritePacketDataAsync(csv, item.Submission, item.Participant, item.Packet);
 
                     csv.NextRecord();
                 }
@@ -177,7 +174,7 @@ namespace UDS.Net.Forms.Pages.PacketSubmissions
             return File(memoryStream, "text/csv", filename);
         }
 
-        private void WriteHeader(CsvWriter csv, PacketSubmission packetSubmission, bool includeD1cColumns)
+        private void WriteHeader(CsvWriter csv, PacketSubmission packetSubmission)
         {
             // ptid, adcid, visitnum, packet, formver, dssub, visit_date m/d/yyyy, initials, frmdatea1, initialsa1, langa1, modea1, rmreasa1
             csv.WriteHeader<CsvRecord>();
@@ -200,6 +197,7 @@ namespace UDS.Net.Forms.Pages.PacketSubmissions
             var c2 = packetSubmission.Forms.Where(f => f.Kind == "C2").FirstOrDefault();
             var d1a = packetSubmission.Forms.Where(f => f.Kind == "D1a").FirstOrDefault();
             var d1b = packetSubmission.Forms.Where(f => f.Kind == "D1b").FirstOrDefault();
+            var d1c = packetSubmission.Forms.Where(f => f.Kind == "D1c").FirstOrDefault();
 
             var a4aProps = typeof(A4aTreatmentFormFields).GetProperties();
             var a3FamilyProps = typeof(A3FamilyMemberFormFields).GetProperties();
@@ -340,10 +338,10 @@ namespace UDS.Net.Forms.Pages.PacketSubmissions
                 csv.WriteHeader<D1bRecord>();
                 csv.WriteHeaderLowercase<D1bFormFields>();
             }
-            if (includeD1cColumns)
+            if (d1c != null)
             {
-                csv.WriteField("d1cnot");
-                csv.WriteField("moded1c");
+                csv.WriteHeader<D1cRecord>();
+                csv.WriteHeaderLowercase<D1cFormFields>();
             }
 
             csv.NextRecord(); // end of header row
@@ -351,7 +349,7 @@ namespace UDS.Net.Forms.Pages.PacketSubmissions
         }
 
 
-        private async Task WritePacketDataAsync(CsvWriter csv, PacketSubmission packetSubmission, Participation participant, Packet packet, bool includeD1cColumns)
+        private async Task WritePacketDataAsync(CsvWriter csv, PacketSubmission packetSubmission, Participation participant, Packet packet)
         {
             // Register custom converters globally.
             // https://joshclose.github.io/CsvHelper/examples/type-conversion/custom-type-converter/
@@ -376,6 +374,7 @@ namespace UDS.Net.Forms.Pages.PacketSubmissions
             var c2 = packetSubmission.Forms.Where(f => f.Kind == "C2").FirstOrDefault();
             var d1a = packetSubmission.Forms.Where(f => f.Kind == "D1a").FirstOrDefault();
             var d1b = packetSubmission.Forms.Where(f => f.Kind == "D1b").FirstOrDefault();
+            var d1c = packetSubmission.Forms.Where(f => f.Kind == "D1c").FirstOrDefault();
             var a4aProps = typeof(A4aTreatmentFormFields).GetProperties();
             var a3FamilyProps = typeof(A3FamilyMemberFormFields).GetProperties();
 
@@ -731,18 +730,11 @@ namespace UDS.Net.Forms.Pages.PacketSubmissions
                 if (d1b.Fields is D1bFormFields normalD1b)
                     csv.WriteRecord(normalD1b);
             }
-            if (includeD1cColumns)
+            if (d1c != null)
             {
-                if (packet.VISIT_DATE >= D1cEffectiveDate)
-                {
-                    csv.WriteField(D1cNotDefaultValue);
-                    csv.WriteField(ModeD1cDefaultValue);
-                }
-                else
-                {
-                    csv.WriteField(string.Empty);
-                    csv.WriteField(string.Empty);
-                }
+                csv.WriteRecord(new D1cRecord(d1c));
+                if (d1c.Fields is D1cFormFields normalD1c)
+                    csv.WriteRecord(normalD1c);
             }
 
         } // writer flushed automatically here
