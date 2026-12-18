@@ -13,9 +13,9 @@ namespace UDS.Net.Services
 
         Task<Visit> UpdateForm(string username, Visit entity, string formId);
 
-        Task<List<string>> GetFormOrder(string username, int visitId);
+        Task<List<string>> GetFormOrder(string username, int id);
 
-        Task<string> GetNextFormKind(string username, int visitId, string currentFormKind);
+        Task<string> GetNextFormKind(string username, int id, string currentFormKind);
 
         Task<int> GetNextVisitNumber(string username, int participationId);
 
@@ -28,6 +28,7 @@ namespace UDS.Net.Services
         Task<List<Visit>> ListByDateRangeAndStatus(string username, string[] statuses, DateTime? startDate, DateTime? endDate, int pageSize = 10, int pageIndex = 1);
 
         Task<int> CountByDateRangeAndStatus(string username, string[] statuses, DateTime? startDate, DateTime? endDate);
+        Task<Visit> GetFormVariableValues(string username, int id, string formKind, string secondaryFormKind, string[] variableNames);
 
         /// <summary>
         /// Only updates the status on the visit

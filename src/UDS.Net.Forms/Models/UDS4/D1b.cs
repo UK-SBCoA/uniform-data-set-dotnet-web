@@ -657,6 +657,22 @@ namespace UDS.Net.Forms.Models.UDS4
             }
         }
 
+        [NotMapped]
+        public bool? NormalCognition { get; set; }
+
+        // TODO Validate etiological table based on D1a.NORMCOG value
+        public bool? EtiologicalValidation
+        {
+            get
+            {
+                if (NormalCognition != null)
+                    return true;
+
+                return null;
+            }
+        }
+
+
         public override IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             foreach (var result in base.Validate(validationContext))

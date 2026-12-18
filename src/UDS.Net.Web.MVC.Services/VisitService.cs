@@ -208,9 +208,9 @@ namespace UDS.Net.Web.MVC.Services
                 throw new NotImplementedException("The developer must update with functionality to support pre-UDS version 4.");
         }
 
-        public async Task<string> GetNextFormKind(string username, int visitId, string currentFormKind)
+        public async Task<string> GetNextFormKind(string username, int id, string currentFormKind)
         {
-            var ordering = await GetFormOrder(username, visitId);
+            var ordering = await GetFormOrder(username, id);
 
             string nextFormId = "";
 
@@ -231,10 +231,10 @@ namespace UDS.Net.Web.MVC.Services
             return nextFormId;
         }
 
-        public async Task<List<string>> GetFormOrder(string username, int visitId)
+        public async Task<List<string>> GetFormOrder(string username, int id)
         {
             // In this implementation we are sorting by kind alphabetically, but other organizations may want the flexibilty to order forms by another parameter.
-            var visit = await GetById(username, visitId);
+            var visit = await GetById(username, id);
             return visit.Forms.OrderBy(f => f.Kind).Select(f => f.Kind).ToList();
         }
 
@@ -246,6 +246,43 @@ namespace UDS.Net.Web.MVC.Services
             var dto = await _apiClient.VisitClient.Put(entity.Id, entity.ToDto());
 
             return dto.ToDomain(username);
+        }
+
+        public async Task<Visit> GetFormVariableValues(string username, int id, string formKind, string secondaryFormKind, string[] variableNames)
+        {
+            var visit = await GetByIdWithForms(username, id, new[] { formKind, secondaryFormKind });
+
+            var secondaryForm = visit.Forms
+                .FirstOrDefault(f => f.Kind == secondaryFormKind);
+
+            if (secondaryForm?.Fields == null)
+                return visit;
+
+            var fields = secondaryForm.Fields;
+            var fieldsType = fields.GetType();
+
+            // Create a new instance of the same concrete fields type.
+            var newFields = Activator.CreateInstance(fieldsType);
+
+            if (newFields == null)
+                return visit;
+
+            foreach (var variableName in variableNames)
+            {
+                var property = fieldsType.GetProperty(variableName);
+
+                if (property == null)
+                    continue;
+
+                var value = property.GetValue(fields);
+
+                property.SetValue(newFields, value);
+            }
+
+            // Replace the original fields with the filtered fields.
+            secondaryForm.Fields = (IFormFields)newFields;
+
+            return visit;
         }
     }
 }
