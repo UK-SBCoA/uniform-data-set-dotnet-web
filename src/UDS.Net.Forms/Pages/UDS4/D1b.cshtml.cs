@@ -789,7 +789,7 @@ namespace UDS.Net.Forms.Pages.UDS4
             var normcogValue = d1aFields?.NORMCOG ?? null;
 
             if (normcogValue != null)
-                D1b.NormalCognition = normcogValue == 1 ? true : false;
+                D1b.NormalCognition = normcogValue.HasValue ? normcogValue : null;
 
             return Page();
         }
@@ -807,11 +807,11 @@ namespace UDS.Net.Forms.Pages.UDS4
         }
 
         // TODO Validate etiological table based on D1a.NORMCOG value
-        private void ValidateEtiologic(bool? normalCognition)
+        private void ValidateEtiologic(int? normalCognition)
         {
-            if (normalCognition == false)
+            if (normalCognition == null)
             {
-
+                return; // No validation needed if normal cognition is not set
             }
         }
     }
