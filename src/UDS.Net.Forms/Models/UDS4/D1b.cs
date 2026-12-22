@@ -46,7 +46,7 @@ namespace UDS.Net.Forms.Models.UDS4
         [Display(Name = "Consistent with other etiology")]
         public int? BLOODOTH { get; set; }
 
-        [RequiredIfRegex(nameof(BLOODOTH), "(0|1|9)", ErrorMessage = "Specify other etiology assessed by blood-based biomarkers.")]
+        [RequiredIfRegex(nameof(BLOODOTH), "(1|9)", ErrorMessage = "Specify other etiology assessed by blood-based biomarkers.")]
         [Display(Name = "Consistent with other etiology (specify)")]
         [MaxLength(60)]
         public string? BLOODOTHX { get; set; }
@@ -67,7 +67,7 @@ namespace UDS.Net.Forms.Models.UDS4
         [Display(Name = "Consistent with other etiology")]
         public int? CSFOTH { get; set; }
 
-        [RequiredIfRegex(nameof(CSFOTH), "(0|1|9)", ErrorMessage = "Specify other etiology assessed by CSF-based biomarkers.")]
+        [RequiredIfRegex(nameof(CSFOTH), "(1|9)", ErrorMessage = "Specify other etiology assessed by CSF-based biomarkers.")]
         [Display(Name = "Consistent with other etiology (specify)")]
         [MaxLength(60)]
         public string? CSFOTHX { get; set; }
@@ -160,7 +160,7 @@ namespace UDS.Net.Forms.Models.UDS4
         [Display(Name = "Consistent with other etiology")]
         public int? FDGOTH { get; set; }
 
-        [RequiredIfRegex(nameof(FDGOTH), "(0|1|9)", ErrorMessage = "Specify other etiology assessed by FDG PET.")]
+        [RequiredIfRegex(nameof(FDGOTH), "(1|9)", ErrorMessage = "Specify other etiology assessed by FDG PET.")]
         [Display(Name = "Consistent with other etiology (specify)")]
         [MaxLength(60)]
         public string? FDGOTHX { get; set; }
@@ -200,7 +200,7 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? TRACEROTH { get; set; }
 
         [Display(Name = "Consistent with other etiology (specify)")]
-        [RequiredIfRegex(nameof(TRACEROTH), "(0|1|9)", ErrorMessage = "Specify other etiology assessed by other tracer-based imaging.")]
+        [RequiredIfRegex(nameof(TRACEROTH), "(1|9)", ErrorMessage = "Specify other etiology assessed by other tracer-based imaging.")]
         [MaxLength(60)]
         public string? TRACEROTHX { get; set; }
 
@@ -310,7 +310,7 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? BIOMOTH1 { get; set; }
 
         [Display(Name = "Consistent with other etiology (specify)")]
-        [RequiredIfRegex(nameof(BIOMOTH1), "(0|1|9)", ErrorMessage = "Specify other etiology assessed by Q8 other biomarker modality.")]
+        [RequiredIfRegex(nameof(BIOMOTH1), "(1|9)", ErrorMessage = "Specify other etiology assessed by Q8 other biomarker modality.")]
         [MaxLength(60)]
         public string? BIOMOTHX1 { get; set; }
 
@@ -340,7 +340,7 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? BIOMOTH2 { get; set; }
 
         [Display(Name = "Consistent with other etiology (specify)")]
-        [RequiredIfRegex(nameof(BIOMOTH2), "(0|1|9)", ErrorMessage = "Specify other etiology assessed by Q9 another biomarker modality.")]
+        [RequiredIfRegex(nameof(BIOMOTH2), "(1|9)", ErrorMessage = "Specify other etiology assessed by Q9 another biomarker modality.")]
         [MaxLength(60)]
         public string? BIOMOTHX2 { get; set; }
 
@@ -370,7 +370,7 @@ namespace UDS.Net.Forms.Models.UDS4
         public int? BIOMOTH3 { get; set; }
 
         [Display(Name = "Consistent with other etiology (specify)")]
-        [RequiredIfRegex(nameof(BIOMOTH3), "(0|1|9)", ErrorMessage = "Specify other etiology assessed by Q10 another biomarker modality.")]
+        [RequiredIfRegex(nameof(BIOMOTH3), "(1|9)", ErrorMessage = "Specify other etiology assessed by Q10 another biomarker modality.")]
         [MaxLength(60)]
         public string? BIOMOTHX3 { get; set; }
 
