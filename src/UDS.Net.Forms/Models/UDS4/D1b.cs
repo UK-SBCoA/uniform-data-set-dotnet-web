@@ -657,6 +657,95 @@ namespace UDS.Net.Forms.Models.UDS4
             }
         }
 
+        [NotMapped]
+        public int? NormalCognition { get; set; }
+
+
+        [RequiredOnFinalized(ErrorMessage = "Please ensure all etiological diagnoses are correctly classified.")]
+        [NotMapped]
+        public bool? EtiologicalValidation
+        {
+            get
+            {
+                // Only validate etiologies when NORMCOG = 0.
+                if (NormalCognition != 0)
+                    return true;
+
+                int presentCount = 0;
+                int primaryCount = 0;
+
+                bool valid = true;
+
+                // Alzheimer's Disease
+                valid &= ValidateEtiology(ALZDIS, ALZDISIF, true, ref presentCount, ref primaryCount);
+
+                // Lewy Body
+                valid &= ValidateEtiology(LBDIS, LBDIF, true, ref presentCount, ref primaryCount);
+
+                // Remaining etiologies
+                valid &= ValidateEtiology(PSP, PSPIF, false, ref presentCount, ref primaryCount);
+
+                valid &= ValidateEtiology(CORT, CORTIF, false, ref presentCount, ref primaryCount);
+
+                valid &= ValidateEtiology(FTLDMO, FTLDMOIF, false, ref presentCount, ref primaryCount);
+
+                valid &= ValidateEtiology(FTLDNOS, FTLDNOIF, false, ref presentCount, ref primaryCount);
+
+                valid &= ValidateEtiology(CVD, CVDIF, false, ref presentCount, ref primaryCount);
+
+                valid &= ValidateEtiology(MSA, MSAIF, false, ref presentCount, ref primaryCount);
+
+                valid &= ValidateEtiology(CTE, CTEIF, false, ref presentCount, ref primaryCount);
+
+                valid &= ValidateEtiology(DOWNS, DOWNSIF, false, ref presentCount, ref primaryCount);
+
+                valid &= ValidateEtiology(HUNT, HUNTIF, false, ref presentCount, ref primaryCount);
+
+                valid &= ValidateEtiology(PRION, PRIONIF, false, ref presentCount, ref primaryCount);
+
+                valid &= ValidateEtiology(CAA, CAAIF, false, ref presentCount, ref primaryCount);
+
+                valid &= ValidateEtiology(LATE, LATEIF, false, ref presentCount, ref primaryCount);
+
+                valid &= ValidateEtiology(OTHCOG, OTHCOGIF, false, ref presentCount, ref primaryCount);
+
+                // At least one etiology must be Present.
+                if (presentCount == 0)
+                    return null;
+
+                // Exactly one etiology must be Primary.
+                if (primaryCount != 1)
+                    return null;
+
+                return valid ? true : null;
+            }
+        }
+        private static bool ValidateEtiology(bool? present, int? classification, bool cannotBeNonContributing, ref int presentCount, ref int primaryCount)
+        {
+            if (present != true)
+                return true;
+
+            presentCount++;
+
+            if (classification == null)
+                return false;
+
+            switch (classification)
+            {
+                case 1: // Primary
+                    primaryCount++;
+                    return true;
+
+                case 2: // Contributing
+                    return true;
+
+                case 3: // Non-contributing
+                    return !cannotBeNonContributing;
+
+                default:
+                    return false;
+            }
+        }
         public override IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             foreach (var result in base.Validate(validationContext))
